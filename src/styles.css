@@ -146,3 +146,30 @@ button.ghost:disabled { opacity: 0.4; }
 .alt .plan { border: 0; border-top: 1px solid var(--line); border-radius: 0 0 14px 14px; margin: 0; box-shadow: none; background: none; }
 
 footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 28px; }
+
+.menu { position: relative; }
+.menu-btn { position: relative; display: block; padding: 0; border: 0; background: none; border-radius: 12px; cursor: pointer; }
+.menu-btn img { display: block; }
+.burger {
+  position: absolute; right: -6px; bottom: -6px; width: 22px; height: 22px; border-radius: 50%;
+  background: #f6e9d6 linear-gradient(#2a1810, #2a1810) center / 10px 2px no-repeat;
+  box-shadow: 0 1px 3px #0006;
+}
+.burger::before, .burger::after { content: ''; position: absolute; left: 6px; width: 10px; height: 2px; background: #2a1810; }
+.burger::before { top: 6px; }
+.burger::after { bottom: 6px; }
+.menu-list {
+  position: absolute; z-index: 10; top: calc(100% + 10px); left: 0; min-width: 230px; padding: 6px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 12px 32px #0005;
+}
+.menu-list a { display: block; padding: 12px 14px; border-radius: 10px; color: var(--ink); text-decoration: none; font-weight: 600; }
+.menu-list a:hover { background: var(--bg); }
+.menu-list a[aria-current] { background: var(--bean-soft); color: var(--bean); }
+h2.first { margin-top: 0; }
+.card.info { margin-top: 10px; }
+.card.info p { margin: 6px 0 0; font-size: 15px; line-height: 1.5; }
+.card > .muted { margin: 0; }
+.shop a { color: inherit; text-decoration-color: var(--caramel); text-underline-offset: 3px; }
+.shop.off { opacity: 0.6; }
+.back { margin: 18px 0 0; }
+.back a { color: var(--caramel); font-weight: 600; text-decoration: none; }

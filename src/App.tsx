@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { HowPage, PAGES, ProcessPage, ShopsPage, type PageId } from './Pages';
 import { optimize } from './optimizer';
 import { PROCESS, SPECIES, countryName, flag, kg, moneyFormatter } from './format';
 import type { BlendPart, Dataset, Filter, Plan, Process, Species } from './types';
@@ -30,6 +31,11 @@ const STORE = 'beanme-state-v1';
 const EU = new Set('AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE'.split(' '));
 const PART_COLORS = ['#8a5a36', '#8fa564', '#c98a4b', '#4f3323', '#b8b089', '#6b7f4a'];
 
+const pageFromHash = (): PageId => {
+  const id = decodeURIComponent(location.hash.slice(1));
+  return PAGES.some((p) => p.id === id) ? (id as PageId) : '';
+};
+
 function loadState(): State {
   try {
     return { ...defaults, ...JSON.parse(localStorage.getItem(STORE) ?? '{}') };
@@ -50,6 +56,30 @@ export default function App() {
       .then(setData)
       .catch(() => setError(true));
   }, []);
+
+  const [page, setPage] = useState<PageId>(pageFromHash);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const onHash = () => {
+      setPage(pageFromHash());
+      window.scrollTo(0, 0);
+    };
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const close = (e: Event) => {
+      if (e instanceof KeyboardEvent ? e.key === 'Escape' : !menuRef.current?.contains(e.target as Node)) setMenuOpen(false);
+    };
+    document.addEventListener('pointerdown', close);
+    document.addEventListener('keydown', close);
+    return () => {
+      document.removeEventListener('pointerdown', close);
+      document.removeEventListener('keydown', close);
+    };
+  }, [menuOpen]);
 
   useEffect(() => {
     localStorage.setItem(STORE, JSON.stringify(state));
@@ -95,7 +125,21 @@ export default function App() {
       <header className="hero">
         <div className="wrap">
           <div className="brand">
-            <img src={`${import.meta.env.BASE_URL}icons/icon.svg`} alt="" width="44" height="44" />
+            <div className="menu" ref={menuRef}>
+              <button className="menu-btn" aria-label="Menu" aria-haspopup="true" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
+                <img src={`${import.meta.env.BASE_URL}icons/icon.svg`} alt="" width="44" height="44" />
+                <span className="burger" aria-hidden="true" />
+              </button>
+              {menuOpen && (
+                <nav className="menu-list">
+                  {PAGES.map((p) => (
+                    <a key={p.id} href={`#${p.id}`} aria-current={page === p.id ? 'page' : undefined} onClick={() => setMenuOpen(false)}>
+                      {p.label}
+                    </a>
+                  ))}
+                </nav>
+              )}
+            </div>
             <div>
               <h1>BeanMe</h1>
               <p>Grønne bønner til den bedste pris – leveret til døren</p>
@@ -105,6 +149,15 @@ export default function App() {
       </header>
 
       <main className="wrap">
+        {page === 'processer' && <ProcessPage />}
+        {page === 'butikker' && data && <ShopsPage data={data} dest={state.dest} />}
+        {page === 'beregning' && data && <HowPage data={data} />}
+        {page !== '' && (
+          <p className="back">
+            <a href="#">← Find bønner</a>
+          </p>
+        )}
+        {page === '' && (<>
         {data?.demo && (
           <p className="notice">
             <strong>Demodata.</strong> Butikker og priser er opdigtede, indtil rigtige butikker er sat op.
@@ -283,6 +336,7 @@ export default function App() {
             </>
           )}
         </section>
+        </>)}
 
         {data && (
           <footer>

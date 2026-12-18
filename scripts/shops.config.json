@@ -37,7 +37,8 @@
           ],
           "freeOver": 750
         }
-      ]
+      ],
+      "market": "DK"
     },
     {
       "id": "crema",
@@ -88,7 +89,8 @@
           ],
           "freeOver": 600
         }
-      ]
+      ],
+      "market": "DK"
     },
     {
       "id": "braendeholm",
@@ -112,7 +114,8 @@
           ],
           "freeOver": 500
         }
-      ]
+      ],
+      "market": "DK"
     },
     {
       "id": "strandvejs",
@@ -486,6 +489,36 @@
           ]
         }
       ]
+    },
+    {
+      "id": "colspirit",
+      "name": "Col-Spirit",
+      "country": "DE",
+      "currency": "EUR",
+      "inEU": true,
+      "url": "https://col-spirit-shop.com",
+      "platform": "shopify",
+      "collection": "rohkaffee-online-kaufen",
+      "exclude": "probepackung|probierpaket|geröstet",
+      "shipping": [
+        {
+          "to": [
+            "DK"
+          ],
+          "tiers": [
+            {
+              "maxKg": 2,
+              "price": 12.9
+            },
+            {
+              "maxKg": 30,
+              "price": 19.9
+            }
+          ],
+          "freeOver": 180
+        }
+      ],
+      "market": "DK"
     }
   ]
 }

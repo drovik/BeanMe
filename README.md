@@ -20,7 +20,7 @@ npm run build      # produktion i dist/
 ## Prisdata
 
 Appen læser `public/data/offers.json`, som skrives af `npm run data:update` ud fra butikkerne i
-`scripts/shops.config.json`. Lige nu hentes ni butikker; status og flere kandidater står i
+`scripts/shops.config.json`. Lige nu hentes ti butikker; status og flere kandidater står i
 [docs/butikker.md](docs/butikker.md).
 
 Understøttede butikstyper:

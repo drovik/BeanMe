@@ -15,6 +15,8 @@
 | [Roast Rebels](https://roastrebels.com/en/green-coffee/) | Sender fra Tyskland, priser inkl. moms. Fragt til DK: 19,90 € (under 5 kg), 24,90 € (under 15 kg), 34,90 € (under 25 kg), 39,90 € derover; gratis over 150 €. |
 | [Café du Jour](https://cafedujour.nl/koffie/ongebrande-koffiebonen) | Kun 1 kg-poser. Billigste fragt til DK ifølge deres oversigt: 7,35 € (1 kg), 13,13 € (10 kg), 16,17 € (20 kg), 32,34 € (40 kg); priserne mellem trinnene er rundet op til næste trin. |
 
+| [Col-Spirit](https://col-spirit-shop.com/collections/rohkaffee-online-kaufen) | Mest Colombia; 1–12 kg. Fragt til DK målt i deres fragtberegner 18.12.2026: 12,90 € for én lille pakke, ellers 19,90 €; gratis ved ca. 180 € (målt gratis ved 179,60 €, ikke ved 134,70 €). |
+
 **Undersøgt, men ikke sat op endnu:**
 
 | Butik | Status |
@@ -22,6 +24,8 @@
 | Nørre Snede Kafferisteri | Eget system (Shoporama). Oversigten viser kun fra-priser; hver posestørrelse skal hentes fra produktsiden. |
 | Risteriet.dk | Eget system (SmartWeb), produktlisten indlæses med JavaScript; kræver egen henter. |
 | Kaffeagenterne | Siden har robot-kontrol, som afviser automatiske besøg. |
+| Quijote-Kaffee | Sender kun til Tyskland og Østrig (deres forsendelsesvilkår 18.12.2026). |
+| Docklands Coffee | Danmark står ikke på deres liste over leveringslande; andre lande kun efter aftale pr. mail. |
 | Kilimanjaro Specialty Coffee | Butikssiden indlæser produkterne med JavaScript; kræver egen henter. Sælger 1, 2 og 5 kg fra Budapest. |
 
 **Kandidater** – fundet via websøgning 18.12.2026. Kun læst fra søgeresultater, ikke fra butikkernes egne sider,
@@ -43,9 +47,6 @@ så sortiment, pakkestørrelser og levering til Danmark er ikke bekræftet.
 | Butik | Land | Link | Ifølge søgeresultatet |
 |---|---|---|---|
 | Café Costal Campesino | ES | https://www.cafecostalcampesino.com/product-page/green-specialty-coffee-europe | 1 kg inkl. fragt i Europa |
-| Quijote-Kaffee | DE | https://www.quijote-kaffee.de/Shop/Sonstiges/Rohkaffee-fuer-Heimroesterinnen/ | 1 og 10 kg, ofte udsolgt |
-| Docklands Coffee | DE | https://docklands-coffee.de/kaffee/rohkaffee/ | 1 kg |
-| Col-Spirit-Shop | DE | https://col-spirit-shop.com/en/collections/rohkaffee-online-kaufen | Colombia, 2,5–10 kg |
 | Urwaldkaffee | DE | https://urwaldkaffee.de/rohkaffee/rohkaffee-kaufen/ | 250 g–29 kg |
 | Kaffeemacher | DE | https://kaffeemacher.de/products/rohkaffee-fur-heimroster | 2 kg-pakker |
 | Koffiebranderij de Koepoort | NL | https://koffiebranderijdekoepoort.nl/nl/producten/groene-koffiebonen | Bredt 1 kg-udvalg |
@@ -54,3 +55,10 @@ så sortiment, pakkestørrelser og levering til Danmark er ikke bekræftet.
 | MaxiCoffee | FR | https://www.maxicoffee.com/en-eu/green-coffee-unroasted-c-157/ | EU-butik |
 | Redber | UK | https://www.redber.co.uk/collections/green-coffee-beans | Flere størrelser; uden for EU |
 | Rave Coffee | UK | https://ravecoffee.co.uk/collections/green-coffee-beans | 500 g; uden for EU |
+
+## Fra Home-Baristas liste 2025 (Europa), endnu ikke undersøgt
+
+Webadresse ikke fundet: Rohkaff, Roestart, Goodkarmacoffee, Chania Coffee (DE), Shokunin Coffee Collective (NL),
+Rjavi Tukan (SI, brasiliansk kaffe i hele EU op til 9 kg), Stavanger kaffebrenneri (NO, uden for EU).
+Hoofdkwartier Koffiebranderij (NL) oplyser kun priser pr. mail. Algrano er engros direkte fra farme.
+Storbritannien (told og moms kan komme oveni): Coffee Compass, Small Batch Roasting, Laico Coffee, Redber, Falcon Micro.

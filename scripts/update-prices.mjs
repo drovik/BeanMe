@@ -8,6 +8,7 @@
 //   "collection": "green-coffee",            // optional: only this Shopify collection
 //   "originCollections": "^coffee-from-(.+)$", // optional: regex for per-country collections (group 1 = country)
 //   "exclude": "subscription|sample",        // optional: regex for product titles to skip
+//   "market": "DK",                          // optional (Shopify): buyer country the prices should apply to
 //   "shipping": [{ "to": ["DK"], "tiers": [{ "maxKg": 20, "price": 59 }], "freeOver": 1000 }]
 // }
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -34,10 +35,12 @@ async function getJson(url) {
   return res.json();
 }
 
-async function shopifyPages(base, key) {
+async function shopifyPages(base, key, market) {
+  // Without an explicit buyer country Shopify prices follow the visitor's location (currency and VAT).
+  const country = market ? `&country=${market}` : '';
   const all = [];
   for (let page = 1; page <= 20; page++) {
-    const items = (await getJson(`${base}/${key}.json?limit=250&page=${page}`))[key] ?? [];
+    const items = (await getJson(`${base}/${key}.json?limit=250&page=${page}${country}`))[key] ?? [];
     all.push(...items);
     if (items.length < 250) break;
   }
@@ -62,14 +65,14 @@ async function fetchShopify(shop) {
   }
   const offers = new Map();
   for (const [path, origin] of sources) {
-    for (const p of await shopifyPages(root + path, 'products')) {
+    for (const p of await shopifyPages(root + path, 'products', shop.market)) {
       const offer = shopifyProductToOffer(p, shop, origin);
       if (offer && !offers.has(offer.id)) offers.set(offer.id, offer);
     }
   }
   // Where the title does not name the process, use the shop's own process collections (later entries win).
   for (const [process, handle] of Object.entries(shop.processCollections ?? {})) {
-    for (const p of await shopifyPages(`${root}/collections/${handle}`, 'products')) {
+    for (const p of await shopifyPages(`${root}/collections/${handle}`, 'products', shop.market)) {
       const offer = offers.get(`${shop.id}-${p.handle ?? p.id}`);
       if (offer && (offer.process === 'other' || process === 'anaerobic')) offer.process = process;
     }
@@ -173,7 +176,7 @@ for (const shop of config.shops) {
     const found = await run(shop);
     console.log(`${shop.name}: ${found.length} tilbud`);
     if (!found.length) continue;
-    const { platform, collection, originCollections, collectionsUrl, processCollections, exclude, paths, category, mergeSizes: _merge, ...publicShop } = shop;
+    const { platform, collection, originCollections, collectionsUrl, processCollections, market, exclude, paths, category, mergeSizes: _merge, ...publicShop } = shop;
     shops.push(publicShop);
     offers.push(...found);
   } catch (err) {

@@ -37,6 +37,13 @@ Fragtpriser skrives ind pr. butik (pris pr. pakke op til `maxKg`, evt. `freeOver
 `"estimated": true` markerer en fragtpris, som er anslået og vises sådan i appen.
 Valutakurser (`rates`, DKK pr. enhed) står i samme fil og er vejledende.
 
+Hver kørsel opdaterer også `public/data/history.json`: laveste kilopris pr. bønne med en ny linje, hver gang
+prisen ændrer sig. Den daglige GitHub-kørsel gemmer både priser og historik tilbage i `main`, så historikken
+ligger i Git. Appen viser ændringerne under «Prisændringer» og ved de enkelte bønner.
+
+Appen findes på dansk, engelsk og tysk (`src/i18n.tsx`). Sprog, leveringsland, valuta og gemte blandinger
+gemmes kun i brugerens browser.
+
 `npm run data:demo` skriver i stedet opdigtede demodata, og appen viser så et banner om det.
 
 ## Udgivelse

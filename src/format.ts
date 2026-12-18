@@ -1,10 +1,11 @@
-import type { Process, Species } from './types';
+import { LOCALE, type Lang } from './i18n';
 
-const regionNames = new Intl.DisplayNames(['da'], { type: 'region' });
+const regionNames: Partial<Record<Lang, Intl.DisplayNames>> = {};
 
-export const countryName = (code: string) => {
+export const countryName = (code: string, lang: Lang = 'da') => {
   try {
-    return regionNames.of(code) ?? code;
+    regionNames[lang] ??= new Intl.DisplayNames([lang], { type: 'region' });
+    return regionNames[lang]!.of(code) ?? code;
   } catch {
     return code;
   }
@@ -15,25 +16,20 @@ export const flag = (code: string) =>
     ? String.fromCodePoint(...[...code].map((c) => 0x1f1e6 + c.charCodeAt(0) - 65))
     : '';
 
-export const PROCESS: Record<Process, string> = {
-  washed: 'Vasket',
-  natural: 'Natural',
-  honey: 'Honey',
-  anaerobic: 'Anaerob',
-  other: 'Andet',
-};
+export const PROCESSES = ['washed', 'natural', 'honey', 'anaerobic', 'other'] as const;
+export const SPECIES = { arabica: 'Arabica', robusta: 'Robusta' } as const;
 
-export const SPECIES: Record<Species, string> = { arabica: 'Arabica', robusta: 'Robusta' };
+export const kg = (v: number, lang: Lang = 'da') =>
+  `${v.toLocaleString(LOCALE[lang], { maximumFractionDigits: 2 })} kg`;
 
-export const kg = (v: number) =>
-  `${v.toLocaleString('da-DK', { maximumFractionDigits: 2 })} kg`;
+const decimals = (currency: string) => (currency === 'DKK' || currency === 'SEK' || currency === 'NOK' ? 0 : 2);
 
-export function moneyFormatter(currency: string, rates: Record<string, number>) {
-  const fmt = new Intl.NumberFormat('da-DK', {
-    style: 'currency',
-    currency,
-    maximumFractionDigits: currency === 'EUR' || currency === 'GBP' ? 2 : 0,
-  });
+/** Formats an amount given in DKK in the chosen display currency. */
+export function moneyFormatter(currency: string, rates: Record<string, number>, lang: Lang = 'da') {
+  const fmt = new Intl.NumberFormat(LOCALE[lang], { style: 'currency', currency, maximumFractionDigits: decimals(currency) });
   const rate = rates[currency] ?? 1;
   return (dkk: number) => fmt.format(dkk / rate);
 }
+
+export const shortDate = (iso: string, lang: Lang = 'da') =>
+  new Date(iso).toLocaleDateString(LOCALE[lang], { day: 'numeric', month: 'numeric', year: 'numeric' });

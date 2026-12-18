@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -31,8 +31,21 @@ jobs:
       - run: npm ci
       - run: npm test
       # Henter friske priser; ved fejl udgives de senest gemte data.
-      - run: npm run data:update
+      - id: prices
+        run: npm run data:update
         continue-on-error: true
+      # Gemmer dagens priser og prishistorikken i repoet, så historikken bevares mellem kørsler.
+      - name: Gem priser og prishistorik
+        if: steps.prices.outcome == 'success' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/offers.json public/data/history.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Opdater priser og prishistorik"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
       - run: npm run build
       - uses: actions/upload-pages-artifact@v5
         with:

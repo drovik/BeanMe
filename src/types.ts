@@ -96,3 +96,6 @@ export type Plan = {
 };
 
 export type PlanResult = { plans: Plan[]; missing: number[] };
+
+/** Lowest price per kg (shop currency) per offer over time: one [date, price] entry each time it changed. */
+export type History = { since: string; prices: Record<string, [string, number][]> };

@@ -12,13 +12,14 @@
 //   "market": "DK",                          // optional (Shopify): buyer country the prices should apply to
 //   "shipping": [{ "to": ["DK"], "tiers": [{ "maxKg": 20, "price": 59 }], "freeOver": 1000 }]
 // }
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import {
   cremashopCardsToOffers, detectOrigin, detectProcess, parseKg, isotopeListToOffers, magentoListToOffers, mergeSizes, shopifyProductToOffer,
   shopware5ListToOffers, shopwareListing, shopwareProductPage, woocommerceProductToOffer,
 } from './lib/parse.mjs';
 
 const out = new URL('../public/data/offers.json', import.meta.url);
+const historyFile = new URL('../public/data/history.json', import.meta.url);
 const config = JSON.parse(readFileSync(new URL('./shops.config.json', import.meta.url), 'utf8'));
 
 if (!config.shops?.length) {
@@ -223,3 +224,20 @@ if (!offers.length) {
 const data = { demo: false, updated: new Date().toISOString().slice(0, 10), rates: config.rates, shops, offers };
 writeFileSync(out, JSON.stringify(data) + '\n');
 console.log(`Skrev ${offers.length} tilbud fra ${shops.length} butikker.`);
+
+// Price history, kept in the repository: per offer the lowest price per kg (shop currency),
+// with one [date, price] entry each time it changes.
+const history = existsSync(historyFile) ? JSON.parse(readFileSync(historyFile, 'utf8')) : { since: data.updated, prices: {} };
+let changed = 0;
+for (const offer of offers) {
+  const perKg = Math.round(Math.min(...offer.packs.map((p) => p.price / p.kg)) * 100) / 100;
+  const points = (history.prices[offer.id] ??= []);
+  const last = points[points.length - 1];
+  if (last && last[1] === perKg) continue;
+  if (last && last[0] === data.updated) last[1] = perKg; // several runs on one day: keep the latest
+  else points.push([data.updated, perKg]);
+  if (last) changed++;
+}
+const sorted = Object.fromEntries(Object.keys(history.prices).sort().map((id) => [id, history.prices[id]]));
+writeFileSync(historyFile, `{"since":${JSON.stringify(history.since)},"prices":{\n${Object.entries(sorted).map(([id, pts]) => `${JSON.stringify(id)}:${JSON.stringify(pts)}`).join(',\n')}\n}}\n`);
+console.log(`Prishistorik: ${Object.keys(sorted).length} bønner, ${changed} prisændringer siden sidst.`);

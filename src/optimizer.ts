@@ -2,13 +2,13 @@ import type {
   Dataset, Filter, Line, Offer, Pack, Plan, PlanRequest, PlanResult, Shop, ShopOrder,
 } from './types';
 
-const UNITS_PER_KG = 20; // work in 50 g steps
+const UNITS_PER_KG = 200; // work in 5 g steps, fine enough for pound-sized bags (227 g, 454 g)
 const MAX_COMBINATIONS = 200_000;
 
 /** Cheapest combination of bag sizes that gives at least `needKg`. */
 export function cover(packs: Pack[], needKg: number) {
   const sizes = packs
-    .map((p) => ({ ...p, u: Math.round(p.kg * UNITS_PER_KG) }))
+    .map((p) => ({ ...p, u: Math.floor(p.kg * UNITS_PER_KG + 1e-6) })) // round down: never count a bag as heavier than it is
     .filter((p) => p.u > 0 && p.price > 0);
   if (!sizes.length || !(needKg > 0)) return null;
 
@@ -35,7 +35,8 @@ export function cover(packs: Pack[], needKg: number) {
   const picks = [...counts]
     .map(([i, count]) => ({ kg: sizes[i].kg, count, price: sizes[i].price }))
     .sort((a, b) => b.kg - a.kg);
-  return { cost: best[end], kg: end / UNITS_PER_KG, picks };
+  const kg = Math.round(picks.reduce((sum, p) => sum + p.kg * p.count, 0) * 1000) / 1000;
+  return { cost: best[end], kg, picks };
 }
 
 const ruleFor = (shop: Shop, dest: string) =>

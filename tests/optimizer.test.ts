@@ -26,6 +26,13 @@ describe('cover', () => {
   it('handles fractional needs', () => {
     expect(cover([{ kg: 0.5, price: 60 }], 0.7)).toMatchObject({ cost: 120, kg: 1 });
   });
+
+  it('handles pound-sized bags without overstating their weight', () => {
+    const c = cover([{ kg: 0.227, price: 12 }, { kg: 2.27, price: 95 }], 7)!;
+    expect(c.kg).toBeGreaterThanOrEqual(7);
+    expect(c.picks).toEqual([{ kg: 2.27, count: 3, price: 95 }, { kg: 0.227, count: 1, price: 12 }]);
+    expect(c.cost).toBe(297);
+  });
 });
 
 describe('shippingCost', () => {

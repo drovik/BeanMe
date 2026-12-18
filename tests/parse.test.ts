@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
-  cremashopCardsToOffers, detectOrigin, detectProcess, magentoListToOffers, mergeSizes, parseKg, shopifyProductToOffer,
-  shopwareListing, shopwareProductPage, woocommerceProductToOffer,
+  cremashopCardsToOffers, detectOrigin, detectProcess, isotopeListToOffers, magentoListToOffers, mergeSizes, parseKg, shopifyProductToOffer,
+  shopware5ListToOffers, shopwareListing, shopwareProductPage, woocommerceProductToOffer,
 } from '../scripts/lib/parse.mjs';
 
 describe('parse helpers', () => {
@@ -120,6 +120,8 @@ describe('parse helpers', () => {
       <input type="radio" name="aa" value="b1" class="product-detail-configurator-option-input is-combinable btn-check" checked="checked"> <label for="x"> 1kg </label>
       <input type="radio" name="aa" value="b2" class="product-detail-configurator-option-input btn-check"> <label for="y"><span>5kg</span></label>`;
     expect(shopwareProductPage(page)).toEqual({
+      tiers: [],
+      inStock: true,
       price: 22.9,
       switchUrl: 'https://s.example/switch',
       options: [
@@ -127,5 +129,40 @@ describe('parse helpers', () => {
         { group: 'aa', id: 'b2', kg: 5, available: false, selected: false },
       ],
     });
+  });
+
+  it('reads the sizes of a variable WooCommerce product', () => {
+    const size = (variation: string, price: string, is_in_stock = true) => ({ variation, prices: { price, currency_minor_unit: 2 }, is_in_stock });
+    const offer = woocommerceProductToOffer(
+      { id: 5, slug: 'brazilie', type: 'variable', name: 'Brazili&euml; Arabica Natural', permalink: 'https://s.example/brazilie/', prices: { price: '1650' } },
+      { id: 's' },
+      [size('Gewicht (in kilogram): 5kg', '7838'), size('Gewicht (in kilogram): 1', '1650'), size('Gewicht (in kilogram): 20 kilo', '28050', false)],
+    );
+    expect(offer).toMatchObject({ origin: 'BR', process: 'natural', inStock: true, packs: [{ kg: 1, price: 16.5 }, { kg: 5, price: 78.38 }] });
+  });
+
+  it('reads quantity discounts from a Shopware product page', () => {
+    const row = (qty: number, price: number) =>
+      `<tr><th><meta itemprop="priceCurrency" content="EUR"> <meta itemprop="price" content="${price}" /> Vanaf <span class="product-block-prices-quantity">${qty}</span></th></tr>`;
+    const page = shopwareProductPage(`${row(1, 15.5)}${row(3, 15)}<link itemprop="availability" href="http://schema.org/InStock"/>`);
+    expect(page.tiers).toEqual([{ qty: 1, price: 15.5 }, { qty: 3, price: 15 }]);
+    expect(page.inStock).toBe(true);
+  });
+
+  it('reads Shopware 5 category tiles', () => {
+    const html = `<div class="product--box"><a class="box-custom--info" href="https://s.example/rohkaffee/12/kolumbien-huila?c=5">
+      <span class="info--name">KOLUMBIEN - Huila, gewaschen</span><span class="info--price">1.021,40 &euro; *</span></a></div>
+      <div class="product--box"><a class="box-custom--info" href="https://s.example/x"><span class="info--name">Röstbeutel</span><span class="info--price">3,00</span></a></div>`;
+    expect(shopware5ListToOffers(html, { id: 's', packKg: 1 })).toEqual([
+      expect.objectContaining({ id: 's-kolumbien-huila', origin: 'CO', process: 'washed', packs: [{ kg: 1, price: 1021.4 }], url: 'https://s.example/rohkaffee/12/kolumbien-huila' }),
+    ]);
+  });
+
+  it('reads Contao Isotope product lists', () => {
+    const html = `<form action="x" data-details="rohkaffee/yemen-mocca.html?x=1" data-name="Rohkaffee Yemen Mocca">
+      <div>Aufbereitung: ungewaschen</div><div class="baseprice">(29,00 € /kg)</div><button class="add_to_cart">Kaufen</button></form>`;
+    expect(isotopeListToOffers(html, { id: 's', url: 'https://s.example/' })).toEqual([
+      expect.objectContaining({ id: 's-yemen-mocca', origin: 'YE', process: 'natural', packs: [{ kg: 1, price: 29 }], url: 'https://s.example/rohkaffee/yemen-mocca.html', inStock: true }),
+    ]);
   });
 });

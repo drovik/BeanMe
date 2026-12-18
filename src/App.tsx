@@ -27,6 +27,7 @@ const defaults: State = {
   inStockOnly: true,
 };
 const STORE = 'beanme-state-v1';
+const EU = new Set('AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE'.split(' '));
 const PART_COLORS = ['#8a5a36', '#8fa564', '#c98a4b', '#4f3323', '#b8b089', '#6b7f4a'];
 
 function loadState(): State {
@@ -373,8 +374,8 @@ function PlanCard(props: { plan: Plan; parts: BlendPart[]; dest: string; money: 
               <span className="num">{o.shipping ? money(o.shipping) : 'Gratis'}</span>
             </li>
           </ul>
-          {!o.shop.inEU && o.shop.country !== props.dest && (
-            <p className="warn">Butik uden for EU – told, moms og gebyr kan komme oveni.</p>
+          {o.shop.country !== props.dest && !(o.shop.inEU && EU.has(props.dest)) && (
+            <p className="warn">Sendes over EU's ydre grænse – told, moms og gebyr kan komme oveni.</p>
           )}
         </div>
       ))}

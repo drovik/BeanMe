@@ -6,17 +6,17 @@ const ORIGINS = {
   ET: ['ethiopi', 'etiopi', 'äthiopien'],
   KE: ['kenya', 'kenia'],
   GT: ['guatemala'],
-  HN: ['honduras'],
+  HN: ['hondura'],
   CR: ['costa rica'],
   PE: ['peru'],
-  ID: ['indonesia', 'indonesien', 'sumatra', 'java', 'sulawesi', 'bali'],
+  ID: ['indonesi', 'sumatra', 'java', 'sulawesi', 'bali', 'flores'],
   RW: ['rwanda', 'ruanda'],
   IN: ['india', 'indien'],
   VN: ['vietnam'],
-  UG: ['uganda'],
+  UG: ['uganda', 'oeganda'],
   SV: ['el salvador'],
   NI: ['nicaragua'],
-  MX: ['mexico', 'mexiko'],
+  MX: ['mexic', 'mexik'],
   TZ: ['tanzania', 'tansania'],
   BI: ['burundi'],
   PA: ['panama'],
@@ -25,7 +25,7 @@ const ORIGINS = {
   YE: ['yemen', 'jemen'],
   PG: ['papua'],
   CN: ['china', 'kina', 'yunnan'],
-  DO: ['dominican', 'dominikan'],
+  DO: ['dominica', 'dominikan'],
   CU: ['cuba', 'kuba'],
   PH: ['philippines', 'filippinerne'],
   MW: ['malawi'],
@@ -38,7 +38,13 @@ const ORIGINS = {
   CD: ['congo'],
   LA: ['laos'],
   NP: ['nepal'],
-  JM: ['jamaica'],
+  JM: ['jamaica', 'jamaika'],
+  HT: ['haiti'],
+  GN: ['guinea'],
+  CM: ['cameroon', 'kameroen', 'kamerun'],
+  VE: ['venezuela'],
+  SH: ['saint helena', 'st. helena'],
+  US: ['hawai'],
 };
 
 const has = (text, words) => words.some((w) => new RegExp(`(^|[^a-zæøåäöü])${w}`, 'i').test(text));
@@ -52,7 +58,7 @@ export function detectProcess(text) {
   if (has(text, ['anaerob', 'carbonic', 'kulsyre', 'ferment', 'gæret', 'thermal shock', 'termisk chok'])) return 'anaerobic';
   if (has(text, ['honey', 'honning', 'pulped natural', 'semi-washed', 'semi washed'])) return 'honey';
   if (has(text, ['natural', 'naturlig', 'unwashed', 'dry process', 'tørret', 'bærtørret', 'soltørret', 'ungewaschen'])) return 'natural';
-  if (has(text, ['washed', 'vasket', 'gewaschen', 'tvättad', 'wet process'])) return 'washed';
+  if (has(text, ['washed', 'vasket', 'gewaschen', 'gewassen', 'tvättad', 'wet process', 'lavado'])) return 'washed';
   return 'other';
 }
 
@@ -143,8 +149,8 @@ const decodeEntities = (t) =>
     .replace(/&quot;/g, '"');
 
 /** One product from the WooCommerce Store API (`/wp-json/wc/store/v1/products`) -> offer, or null. */
-export function woocommerceProductToOffer(product, shop) {
-  if (product.type !== 'simple') return null;
+export function woocommerceProductToOffer(product, shop, variations) {
+  if (product.type !== 'simple' && !variations?.length) return null;
   const name = decodeEntities(product.name).trim();
   if (shop.exclude && new RegExp(shop.exclude, 'i').test(name)) return null;
   // Some shops keep country and process in product attributes instead of the title.
@@ -158,7 +164,19 @@ export function woocommerceProductToOffer(product, shop) {
   // The weight field is in grams or kg depending on the shop's settings.
   const kg = parseKg(name) ?? (weight > 50 ? weight / 1000 : weight > 0 ? weight : null);
   const price = Number(product.prices?.price) / 10 ** (product.prices?.currency_minor_unit ?? 2);
-  if (!origin || !kg || !(price > 0)) return null;
+  // A product sold in several sizes: `variations` are its size variants, each fetched as a product of its own.
+  const sizes = (variations ?? []).map((v) => {
+    const size = v.variation ?? '';
+    return {
+      kg: parseKg(size) ?? (/gewicht|weight|vægt|kilo/i.test(size) ? parseFloat(/(\d+(?:[.,]\d+)?)\s*$/.exec(size)?.[1].replace(',', '.')) || null : null),
+      price: Number(v.prices?.price) / 10 ** (v.prices?.currency_minor_unit ?? 2),
+      available: v.is_in_stock !== false && v.is_purchasable !== false,
+    };
+  }).filter((v) => v.kg && v.price > 0);
+  if (variations?.length) {
+    if (!origin || !sizes.length) return null;
+  } else if (!origin || !kg || !(price > 0)) return null;
+  const buyable = sizes.filter((v) => v.available);
   return {
     id: `${shop.id}-${product.slug ?? product.id}`,
     shopId: shop.id,
@@ -166,10 +184,12 @@ export function woocommerceProductToOffer(product, shop) {
     origin,
     process: detectProcess(`${name} ${attr(/process|proces/i)}`),
     species: has(name, ['robusta']) ? 'robusta' : 'arabica',
-    organic: has(name, ['organic', 'økolog', 'øko']),
-    packs: [{ kg, price }],
+    organic: has(name, ['organic', 'økolog', 'øko', 'bio']),
+    packs: variations?.length
+      ? (buyable.length ? buyable : sizes).map(({ kg, price }) => ({ kg, price })).sort((a, b) => a.kg - b.kg)
+      : [{ kg, price }],
     url: product.permalink,
-    inStock: product.is_in_stock !== false && product.is_purchasable !== false,
+    inStock: variations?.length ? buyable.length > 0 : product.is_in_stock !== false && product.is_purchasable !== false,
   };
 }
 
@@ -225,7 +245,7 @@ export function magentoListToOffers(html, shop) {
 export function shopwareListing(html) {
   const products = [];
   for (const box of html.split('class="card product-box').slice(1)) {
-    const name = /&quot;name&quot;:&quot;(.*?)&quot;\}/.exec(box);
+    const name = /&quot;name&quot;:&quot;(.*?)&quot;[,}]/.exec(box);
     const url = /<a[^>]*href="(https?:[^"]+)"[^>]*class="[^"]*product-name|class="[^"]*product-name[^"]*"[^>]*href="(https?:[^"]+)"/.exec(box);
     if (!name || !url) continue;
     products.push({ name: JSON.parse(`"${decodeEntities(name[1])}"`), url: url[1] ?? url[2] });
@@ -248,9 +268,72 @@ export function shopwareProductPage(html) {
       selected: /checked/.test(m[3]),
     });
   }
+  // Quantity discounts: "from 3 pieces: 15.00 each".
+  const tiers = [];
+  const tierRe = /<meta itemprop="price" content="([\d.]+)"\s*\/?>[\s\S]{0,200}?product-block-prices-quantity">\s*(\d+)\s*</g;
+  for (let m; (m = tierRe.exec(html)); ) tiers.push({ qty: Number(m[2]), price: parseFloat(m[1]) });
   return {
+    tiers,
+    inStock: !/itemprop="availability"\s+href="[^"]*(OutOfStock|SoldOut|Discontinued)/i.test(html),
     price: price ? parseFloat(price[1]) : null,
     switchUrl: sw ? JSON.parse(decodeEntities(sw[1])).url : null,
     options,
   };
+}
+
+const euroPrice = (t) => parseFloat(t.replace(/\./g, '').replace(',', '.'));
+
+/** Product tiles from a Shopware 5 category page -> offers. The tile has no bag size, so the shop config gives it (`packKg`). */
+export function shopware5ListToOffers(html, shop) {
+  const offers = [];
+  for (const box of html.split('product--box').slice(1)) {
+    const link = /<a class="box-custom--info" href="([^"]+)"|<a href="([^"]+)"[^>]*class="product--title"/.exec(box);
+    const name = /class="(?:info--name|product--title)"[^>]*>([^<]+)</.exec(box);
+    const price = /class="(?:info--price|price--default[^"]*)"[^>]*>\s*([\d.]+,\d{2})/.exec(box);
+    if (!link || !name || !price) continue;
+    const title = stripTags(name[1]);
+    const origin = detectOrigin(title);
+    if (!origin) continue;
+    const url = (link[1] ?? link[2]).split('?')[0];
+    offers.push({
+      id: `${shop.id}-${url.split('/').filter(Boolean).pop()}`,
+      shopId: shop.id,
+      name: title,
+      origin,
+      process: detectProcess(title),
+      species: has(title, ['robusta', 'canephora']) ? 'robusta' : 'arabica',
+      organic: has(title, ['organic', 'bio']),
+      packs: [{ kg: parseKg(title) ?? shop.packKg ?? 1, price: euroPrice(price[1]) }],
+      url,
+      inStock: true,
+    });
+  }
+  return offers;
+}
+
+/** Products from a Contao Isotope list page (price shown for the pre-selected bag size, base price per kg) -> offers. */
+export function isotopeListToOffers(html, shop) {
+  const offers = [];
+  for (const block of html.split(/<form [^>]*data-details="/).slice(1)) {
+    const head = /^([^"?]+)[^"]*"\s+data-name="([^"]+)"/.exec(block);
+    const perKg = /class="baseprice">[^\d]*([\d.]+,\d{2})[\s\S]{0,60}?\/kg/.exec(block);
+    if (!head || !perKg) continue;
+    const name = stripTags(head[2]);
+    const origin = detectOrigin(name);
+    if (!origin) continue;
+    const prep = /Aufbereitung:\s*([^<]+)/.exec(block);
+    offers.push({
+      id: `${shop.id}-${head[1].split('/').pop().replace(/\.html$/, '')}`,
+      shopId: shop.id,
+      name,
+      origin,
+      process: detectProcess(`${name} ${prep ? prep[1] : ''}`),
+      species: /Sorte:\s*Robusta/i.test(block) || has(name, ['robusta']) ? 'robusta' : 'arabica',
+      organic: has(name, ['organic', 'bio']),
+      packs: [{ kg: 1, price: euroPrice(perKg[1]) }],
+      url: new URL(head[1], shop.url).href,
+      inStock: block.includes('add_to_cart'),
+    });
+  }
+  return offers;
 }

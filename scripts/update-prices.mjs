@@ -1,5 +1,6 @@
 // Fetches current prices from the shops in scripts/shops.config.json and writes public/data/offers.json.
-// Run: npm run data:update
+// Run: npm run data:update            (all shops)
+//      npm run data:update -- gcc crema  (only these shop ids; the other shops keep their current data)
 //
 // Shop entry:
 // {
@@ -13,8 +14,8 @@
 // }
 import { readFileSync, writeFileSync } from 'node:fs';
 import {
-  cremashopCardsToOffers, detectOrigin, detectProcess, magentoListToOffers, mergeSizes, shopifyProductToOffer,
-  shopwareListing, shopwareProductPage, woocommerceProductToOffer,
+  cremashopCardsToOffers, detectOrigin, detectProcess, parseKg, isotopeListToOffers, magentoListToOffers, mergeSizes, shopifyProductToOffer,
+  shopware5ListToOffers, shopwareListing, shopwareProductPage, woocommerceProductToOffer,
 } from './lib/parse.mjs';
 
 const out = new URL('../public/data/offers.json', import.meta.url);
@@ -89,7 +90,12 @@ async function fetchWooCommerce(shop) {
     );
     for (const p of products) {
       if (!p.categories?.some((c) => c.slug === shop.category)) continue;
-      const offer = woocommerceProductToOffer(p, shop);
+      // Sizes of a variable product are separate records: fetch each to get its price.
+      const variations = [];
+      if (p.type === 'variable') {
+        for (const v of (p.variations ?? []).slice(0, 12)) variations.push(await getJson(`${root}/wp-json/wc/store/v1/products/${v.id}`));
+      }
+      const offer = woocommerceProductToOffer(p, shop, variations);
       if (offer) offers.push(offer);
     }
     if (products.length < 100) break;
@@ -106,9 +112,11 @@ async function getText(url) {
 
 // Shops where a category page lists every product with its price.
 const fetchPages = (parse) => async (shop) => {
-  const offers = [];
-  for (const path of shop.paths) offers.push(...parse(await getText(new URL(path, shop.url)), shop));
-  return offers;
+  const offers = new Map();
+  for (const path of shop.paths) {
+    for (const offer of parse(await getText(new URL(path, shop.url)), shop)) offers.set(offer.id, offer);
+  }
+  return [...offers.values()];
 };
 
 async function fetchShopware(shop) {
@@ -123,12 +131,19 @@ async function fetchShopware(shop) {
     }
     for (const { name, url } of products) {
       const origin = detectOrigin(name);
-      if (!origin) continue;
+      if (!origin || (shop.exclude && new RegExp(shop.exclude, 'i').test(name))) continue;
       // The category page only shows the smallest bag: each other size has its own page, found via the switch endpoint.
       const page = shopwareProductPage(await getText(url));
       const sizes = (onlyAvailable) => page.options.filter((o) => o.kg && (!onlyAvailable || o.available));
-      const inStock = sizes(true).length > 0;
+      let inStock = sizes(true).length > 0;
       const packs = [];
+      const unitKg = page.options.length ? null : parseKg(name);
+      if (unitKg) {
+        // One product per bag size, cheaper per bag when buying several: each discount step becomes a "pack" of that many bags.
+        inStock = page.inStock;
+        const tiers = page.tiers.length ? page.tiers : [{ qty: 1, price: page.price }];
+        for (const t of tiers) if (t.price > 0) packs.push({ kg: Math.round(t.qty * unitKg * 1000) / 1000, price: Math.round(t.qty * t.price * 100) / 100 });
+      }
       for (const o of sizes(inStock)) {
         let price = page.price;
         if (!o.selected) {
@@ -163,10 +178,22 @@ const platforms = {
   shopware: fetchShopware,
   cremashop: fetchPages(cremashopCardsToOffers),
   magento: fetchPages(magentoListToOffers),
+  shopware5: fetchPages(shopware5ListToOffers),
+  isotope: fetchPages(isotopeListToOffers),
 };
+const only = process.argv.slice(2);
+const previous = only.length ? JSON.parse(readFileSync(out, 'utf8')) : null;
 const shops = [];
 const offers = [];
 for (const shop of config.shops) {
+  if (previous && !only.includes(shop.id)) {
+    const kept = previous.shops.find((s) => s.id === shop.id);
+    if (kept) {
+      shops.push(kept);
+      offers.push(...previous.offers.filter((o) => o.shopId === shop.id));
+    }
+    continue;
+  }
   const run = platforms[shop.platform];
   if (!run) {
     console.warn(`${shop.name}: ukendt platform "${shop.platform}" – springer over.`);
@@ -176,13 +203,17 @@ for (const shop of config.shops) {
     const found = await run(shop);
     console.log(`${shop.name}: ${found.length} tilbud`);
     if (!found.length) continue;
-    const { platform, collection, originCollections, collectionsUrl, processCollections, market, exclude, paths, category, mergeSizes: _merge, ...publicShop } = shop;
+    const { platform, collection, originCollections, collectionsUrl, processCollections, market, exclude, paths, packKg, category, mergeSizes: _merge, ...publicShop } = shop;
     shops.push(publicShop);
     offers.push(...found);
   } catch (err) {
     console.warn(`${shop.name}: fejlede (${err.message}) – springer over.`);
   }
 }
+
+// Decaf is a different product: leave it out so it is never picked as the cheapest "Colombia".
+const decaf = /decaf|d[eé]caf|entkoffein|koffeinfri|cafe[iï]nevrij|descafeinad|swiss water|sugarcane process/i;
+for (let i = offers.length - 1; i >= 0; i--) if (decaf.test(offers[i].name)) offers.splice(i, 1);
 
 if (!offers.length) {
   console.error('Ingen tilbud hentet – beholder eksisterende data.');

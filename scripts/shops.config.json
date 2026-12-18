@@ -4,7 +4,9 @@
     "EUR": 7.46,
     "SEK": 0.68,
     "NOK": 0.64,
-    "GBP": 8.9
+    "GBP": 8.9,
+    "USD": 6.85,
+    "CAD": 4.95
   },
   "shops": [
     {
@@ -63,6 +65,102 @@
             }
           ],
           "freeOver": 679
+        },
+        {
+          "to": [
+            "SE"
+          ],
+          "tiers": [
+            {
+              "maxKg": 20,
+              "price": 34.95
+            }
+          ],
+          "estimated": true
+        },
+        {
+          "to": [
+            "FI"
+          ],
+          "tiers": [
+            {
+              "maxKg": 20,
+              "price": 37.95
+            }
+          ],
+          "estimated": true
+        },
+        {
+          "to": [
+            "NL"
+          ],
+          "tiers": [
+            {
+              "maxKg": 20,
+              "price": 60.95
+            }
+          ],
+          "estimated": true
+        },
+        {
+          "to": [
+            "BE"
+          ],
+          "tiers": [
+            {
+              "maxKg": 20,
+              "price": 60.95
+            }
+          ],
+          "estimated": true
+        },
+        {
+          "to": [
+            "DE"
+          ],
+          "tiers": [
+            {
+              "maxKg": 20,
+              "price": 68.95
+            }
+          ],
+          "estimated": true
+        },
+        {
+          "to": [
+            "AT"
+          ],
+          "tiers": [
+            {
+              "maxKg": 20,
+              "price": 68.95
+            }
+          ],
+          "estimated": true
+        },
+        {
+          "to": [
+            "FR"
+          ],
+          "tiers": [
+            {
+              "maxKg": 20,
+              "price": 68.95
+            }
+          ],
+          "estimated": true
+        },
+        {
+          "to": [
+            "NO"
+          ],
+          "tiers": [
+            {
+              "maxKg": 20,
+              "price": 151
+            }
+          ],
+          "estimated": true
         }
       ]
     },
@@ -467,6 +565,53 @@
       "shipping": [
         {
           "to": [
+            "BE"
+          ],
+          "tiers": [
+            {
+              "maxKg": 1,
+              "price": 4.95
+            },
+            {
+              "maxKg": 10,
+              "price": 4.95
+            },
+            {
+              "maxKg": 20,
+              "price": 4.95
+            },
+            {
+              "maxKg": 40,
+              "price": 4.95
+            }
+          ],
+          "freeOver": 75
+        },
+        {
+          "to": [
+            "BG"
+          ],
+          "tiers": [
+            {
+              "maxKg": 1,
+              "price": 9.59
+            },
+            {
+              "maxKg": 10,
+              "price": 23.1
+            },
+            {
+              "maxKg": 20,
+              "price": 25.57
+            },
+            {
+              "maxKg": 40,
+              "price": 77.24
+            }
+          ]
+        },
+        {
+          "to": [
             "DK"
           ],
           "tiers": [
@@ -487,6 +632,490 @@
               "price": 32.34
             }
           ]
+        },
+        {
+          "to": [
+            "DE"
+          ],
+          "tiers": [
+            {
+              "maxKg": 1,
+              "price": 4.95
+            },
+            {
+              "maxKg": 10,
+              "price": 4.95
+            },
+            {
+              "maxKg": 20,
+              "price": 4.95
+            },
+            {
+              "maxKg": 40,
+              "price": 4.95
+            }
+          ]
+        },
+        {
+          "to": [
+            "EE"
+          ],
+          "tiers": [
+            {
+              "maxKg": 1,
+              "price": 11.4
+            },
+            {
+              "maxKg": 10,
+              "price": 21.05
+            },
+            {
+              "maxKg": 20,
+              "price": 23.52
+            },
+            {
+              "maxKg": 40,
+              "price": 47.04
+            }
+          ]
+        },
+        {
+          "to": [
+            "FI"
+          ],
+          "tiers": [
+            {
+              "maxKg": 1,
+              "price": 8.03
+            },
+            {
+              "maxKg": 10,
+              "price": 16.41
+            },
+            {
+              "maxKg": 20,
+              "price": 24.62
+            },
+            {
+              "maxKg": 40,
+              "price": 49.24
+            }
+          ]
+        },
+        {
+          "to": [
+            "FR"
+          ],
+          "tiers": [
+            {
+              "maxKg": 1,
+              "price": 6.95
+            },
+            {
+              "maxKg": 10,
+              "price": 6.95
+            },
+            {
+              "maxKg": 20,
+              "price": 6.95
+            },
+            {
+              "maxKg": 40,
+              "price": 6.95
+            }
+          ]
+        },
+        {
+          "to": [
+            "HU"
+          ],
+          "tiers": [
+            {
+              "maxKg": 1,
+              "price": 6.95
+            },
+            {
+              "maxKg": 10,
+              "price": 6.95
+            },
+            {
+              "maxKg": 20,
+              "price": 6.95
+            },
+            {
+              "maxKg": 40,
+              "price": 6.95
+            }
+          ]
+        },
+        {
+          "to": [
+            "IE"
+          ],
+          "tiers": [
+            {
+              "maxKg": 1,
+              "price": 6.95
+            },
+            {
+              "maxKg": 10,
+              "price": 6.95
+            },
+            {
+              "maxKg": 20,
+              "price": 6.95
+            },
+            {
+              "maxKg": 40,
+              "price": 6.95
+            }
+          ]
+        },
+        {
+          "to": [
+            "IT"
+          ],
+          "tiers": [
+            {
+              "maxKg": 1,
+              "price": 6.95
+            },
+            {
+              "maxKg": 10,
+              "price": 6.95
+            },
+            {
+              "maxKg": 20,
+              "price": 6.95
+            },
+            {
+              "maxKg": 40,
+              "price": 6.95
+            }
+          ]
+        },
+        {
+          "to": [
+            "HR"
+          ],
+          "tiers": [
+            {
+              "maxKg": 1,
+              "price": 11.74
+            },
+            {
+              "maxKg": 10,
+              "price": 24.85
+            },
+            {
+              "maxKg": 20,
+              "price": 27.32
+            },
+            {
+              "maxKg": 40,
+              "price": 54.65
+            }
+          ]
+        },
+        {
+          "to": [
+            "LV"
+          ],
+          "tiers": [
+            {
+              "maxKg": 1,
+              "price": 6.95
+            },
+            {
+              "maxKg": 10,
+              "price": 6.95
+            },
+            {
+              "maxKg": 20,
+              "price": 6.95
+            },
+            {
+              "maxKg": 40,
+              "price": 6.95
+            }
+          ]
+        },
+        {
+          "to": [
+            "LT"
+          ],
+          "tiers": [
+            {
+              "maxKg": 1,
+              "price": 10.95
+            },
+            {
+              "maxKg": 10,
+              "price": 22.46
+            },
+            {
+              "maxKg": 20,
+              "price": 29.34
+            },
+            {
+              "maxKg": 40,
+              "price": 58.47
+            }
+          ]
+        },
+        {
+          "to": [
+            "LU"
+          ],
+          "tiers": [
+            {
+              "maxKg": 1,
+              "price": 6.95
+            },
+            {
+              "maxKg": 10,
+              "price": 6.95
+            },
+            {
+              "maxKg": 20,
+              "price": 6.95
+            },
+            {
+              "maxKg": 40,
+              "price": 6.95
+            }
+          ]
+        },
+        {
+          "to": [
+            "NL"
+          ],
+          "tiers": [
+            {
+              "maxKg": 1,
+              "price": 4.95
+            },
+            {
+              "maxKg": 10,
+              "price": 4.95
+            },
+            {
+              "maxKg": 20,
+              "price": 4.95
+            },
+            {
+              "maxKg": 40,
+              "price": 4.95
+            }
+          ],
+          "freeOver": 75
+        },
+        {
+          "to": [
+            "AT"
+          ],
+          "tiers": [
+            {
+              "maxKg": 1,
+              "price": 5.95
+            },
+            {
+              "maxKg": 10,
+              "price": 6.95
+            },
+            {
+              "maxKg": 20,
+              "price": 6.95
+            },
+            {
+              "maxKg": 40,
+              "price": 6.95
+            }
+          ]
+        },
+        {
+          "to": [
+            "PL"
+          ],
+          "tiers": [
+            {
+              "maxKg": 1,
+              "price": 5.18
+            },
+            {
+              "maxKg": 10,
+              "price": 6.95
+            },
+            {
+              "maxKg": 20,
+              "price": 6.95
+            },
+            {
+              "maxKg": 40,
+              "price": 6.95
+            }
+          ]
+        },
+        {
+          "to": [
+            "PT"
+          ],
+          "tiers": [
+            {
+              "maxKg": 1,
+              "price": 6.95
+            },
+            {
+              "maxKg": 10,
+              "price": 6.95
+            },
+            {
+              "maxKg": 20,
+              "price": 6.95
+            },
+            {
+              "maxKg": 40,
+              "price": 6.95
+            }
+          ]
+        },
+        {
+          "to": [
+            "RO"
+          ],
+          "tiers": [
+            {
+              "maxKg": 1,
+              "price": 5.66
+            },
+            {
+              "maxKg": 10,
+              "price": 13.56
+            },
+            {
+              "maxKg": 20,
+              "price": 29.34
+            },
+            {
+              "maxKg": 40,
+              "price": 58.47
+            }
+          ]
+        },
+        {
+          "to": [
+            "SI"
+          ],
+          "tiers": [
+            {
+              "maxKg": 1,
+              "price": 13.8
+            },
+            {
+              "maxKg": 10,
+              "price": 43.44
+            },
+            {
+              "maxKg": 20,
+              "price": 45.91
+            },
+            {
+              "maxKg": 40,
+              "price": 91.82
+            }
+          ]
+        },
+        {
+          "to": [
+            "SK"
+          ],
+          "tiers": [
+            {
+              "maxKg": 1,
+              "price": 7.07
+            },
+            {
+              "maxKg": 10,
+              "price": 12.39
+            },
+            {
+              "maxKg": 20,
+              "price": 14.86
+            },
+            {
+              "maxKg": 40,
+              "price": 29.72
+            }
+          ]
+        },
+        {
+          "to": [
+            "ES"
+          ],
+          "tiers": [
+            {
+              "maxKg": 1,
+              "price": 6.95
+            },
+            {
+              "maxKg": 10,
+              "price": 6.95
+            },
+            {
+              "maxKg": 20,
+              "price": 6.95
+            },
+            {
+              "maxKg": 40,
+              "price": 6.95
+            }
+          ]
+        },
+        {
+          "to": [
+            "CZ"
+          ],
+          "tiers": [
+            {
+              "maxKg": 1,
+              "price": 5.04
+            },
+            {
+              "maxKg": 10,
+              "price": 6.95
+            },
+            {
+              "maxKg": 20,
+              "price": 6.95
+            },
+            {
+              "maxKg": 40,
+              "price": 6.95
+            }
+          ]
+        },
+        {
+          "to": [
+            "SE"
+          ],
+          "tiers": [
+            {
+              "maxKg": 1,
+              "price": 6.95
+            },
+            {
+              "maxKg": 10,
+              "price": 6.95
+            },
+            {
+              "maxKg": 20,
+              "price": 6.95
+            },
+            {
+              "maxKg": 40,
+              "price": 6.95
+            }
+          ]
         }
       ]
     },
@@ -503,7 +1132,20 @@
       "shipping": [
         {
           "to": [
-            "DK"
+            "DE"
+          ],
+          "tiers": [
+            {
+              "maxKg": 31.5,
+              "price": 5.25
+            }
+          ],
+          "freeOver": 39
+        },
+        {
+          "to": [
+            "DK",
+            "AT"
           ],
           "tiers": [
             {
@@ -519,6 +1161,430 @@
         }
       ],
       "market": "DK"
+    },
+    {
+      "id": "quijote",
+      "name": "Quijote Kaffee",
+      "country": "DE",
+      "currency": "EUR",
+      "inEU": true,
+      "url": "https://www.quijote-kaffee.de",
+      "platform": "shopware",
+      "paths": [
+        "/Shop/Sonstiges/Rohkaffee-fuer-Heimroesterinnen/"
+      ],
+      "shipping": [
+        {
+          "to": [
+            "DE"
+          ],
+          "tiers": [
+            {
+              "maxKg": 31.5,
+              "price": 6.5
+            }
+          ],
+          "freeOver": 120
+        },
+        {
+          "to": [
+            "AT"
+          ],
+          "tiers": [
+            {
+              "maxKg": 2,
+              "price": 12.5
+            },
+            {
+              "maxKg": 5,
+              "price": 14
+            },
+            {
+              "maxKg": 10,
+              "price": 16
+            },
+            {
+              "maxKg": 15,
+              "price": 18.5
+            },
+            {
+              "maxKg": 20,
+              "price": 21
+            },
+            {
+              "maxKg": 28,
+              "price": 25.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "docklands",
+      "name": "Docklands Coffee",
+      "country": "DE",
+      "currency": "EUR",
+      "inEU": true,
+      "url": "https://docklands-coffee.de",
+      "platform": "shopware",
+      "paths": [
+        "/kaffee/rohkaffee/"
+      ],
+      "shipping": [
+        {
+          "to": [
+            "DE"
+          ],
+          "tiers": [
+            {
+              "maxKg": 31.5,
+              "price": 5
+            }
+          ],
+          "freeOver": 90
+        },
+        {
+          "to": [
+            "CH"
+          ],
+          "tiers": [
+            {
+              "maxKg": 2,
+              "price": 20
+            },
+            {
+              "maxKg": 5,
+              "price": 22
+            },
+            {
+              "maxKg": 10,
+              "price": 25
+            },
+            {
+              "maxKg": 20,
+              "price": 30
+            },
+            {
+              "maxKg": 30,
+              "price": 40
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rohkaffeebohnen",
+      "name": "Rohkaffeebohnen.de",
+      "country": "DE",
+      "currency": "EUR",
+      "inEU": true,
+      "url": "https://www.rohkaffeebohnen.de",
+      "platform": "shopware5",
+      "packKg": 1,
+      "paths": [
+        "/rohkaffee/?p=1&n=48",
+        "/rohkaffee/?p=2&n=48",
+        "/rohkaffee/?p=3&n=48",
+        "/rohkaffee/?p=4&n=48"
+      ],
+      "shipping": [
+        {
+          "to": [
+            "DE"
+          ],
+          "tiers": [
+            {
+              "maxKg": 27,
+              "price": 4.99
+            }
+          ]
+        },
+        {
+          "to": [
+            "BE",
+            "DK",
+            "FR",
+            "LU",
+            "NL",
+            "AT",
+            "PL",
+            "CZ"
+          ],
+          "tiers": [
+            {
+              "maxKg": 4.5,
+              "price": 17.6
+            },
+            {
+              "maxKg": 9,
+              "price": 22.6
+            },
+            {
+              "maxKg": 13.6,
+              "price": 27.6
+            },
+            {
+              "maxKg": 18.1,
+              "price": 32.6
+            },
+            {
+              "maxKg": 22.7,
+              "price": 38.6
+            },
+            {
+              "maxKg": 27.2,
+              "price": 44.6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "roestart",
+      "name": "röst.art",
+      "country": "DE",
+      "currency": "EUR",
+      "inEU": true,
+      "url": "https://www.roestart.de",
+      "platform": "isotope",
+      "paths": [
+        "/rohkaffee.html"
+      ],
+      "shipping": [
+        {
+          "to": [
+            "DE"
+          ],
+          "tiers": [
+            {
+              "maxKg": 31.5,
+              "price": 5.9
+            }
+          ],
+          "freeOver": 75
+        }
+      ]
+    },
+    {
+      "id": "deansbeans",
+      "name": "Dean's Beans",
+      "country": "US",
+      "currency": "USD",
+      "inEU": false,
+      "url": "https://deansbeans.com",
+      "platform": "shopify",
+      "collection": "green-unroasted-coffee-beans",
+      "market": "US",
+      "exclude": "sampler|bags|espresso",
+      "shipping": [
+        {
+          "to": [
+            "US"
+          ],
+          "tiers": [
+            {
+              "maxKg": 0.5,
+              "price": 11.5
+            },
+            {
+              "maxKg": 20,
+              "price": 15.37
+            }
+          ],
+          "freeOver": 100
+        }
+      ]
+    },
+    {
+      "id": "happymug",
+      "name": "Happy Mug",
+      "country": "US",
+      "currency": "USD",
+      "inEU": false,
+      "url": "https://happymugcoffee.com",
+      "platform": "shopify",
+      "collection": "green-coffee",
+      "market": "US",
+      "exclude": "blend|variety",
+      "shipping": [
+        {
+          "to": [
+            "US"
+          ],
+          "tiers": [
+            {
+              "maxKg": 2.3,
+              "price": 7.5
+            },
+            {
+              "maxKg": 4.6,
+              "price": 11
+            },
+            {
+              "maxKg": 9.1,
+              "price": 18
+            },
+            {
+              "maxKg": 18.2,
+              "price": 23
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "groenekoffiewinkel",
+      "name": "Groene Koffie Winkel",
+      "country": "NL",
+      "currency": "EUR",
+      "inEU": true,
+      "url": "https://www.groenekoffiewinkel.nl",
+      "platform": "woocommerce",
+      "category": "ongebrande-koffiebonen",
+      "exclude": "pakket",
+      "shipping": [
+        {
+          "to": [
+            "NL"
+          ],
+          "tiers": [
+            {
+              "maxKg": 30,
+              "price": 5.95
+            }
+          ],
+          "freeOver": 65
+        },
+        {
+          "to": [
+            "BE"
+          ],
+          "tiers": [
+            {
+              "maxKg": 30,
+              "price": 10.85
+            }
+          ],
+          "freeOver": 129
+        },
+        {
+          "to": [
+            "DE",
+            "FR",
+            "LU"
+          ],
+          "tiers": [
+            {
+              "maxKg": 30,
+              "price": 11.94
+            }
+          ],
+          "freeOver": 129
+        },
+        {
+          "to": [
+            "DK"
+          ],
+          "tiers": [
+            {
+              "maxKg": 30,
+              "price": 14.95
+            }
+          ],
+          "freeOver": 149
+        },
+        {
+          "to": [
+            "AT"
+          ],
+          "tiers": [
+            {
+              "maxKg": 30,
+              "price": 16.3
+            }
+          ],
+          "freeOver": 149
+        },
+        {
+          "to": [
+            "ES"
+          ],
+          "tiers": [
+            {
+              "maxKg": 30,
+              "price": 14.12
+            }
+          ],
+          "freeOver": 149
+        }
+      ]
+    },
+    {
+      "id": "koepoort",
+      "name": "Koffiebranderij de Koepoort",
+      "country": "NL",
+      "currency": "EUR",
+      "inEU": true,
+      "url": "https://koffiebranderijdekoepoort.nl",
+      "platform": "shopware",
+      "paths": [
+        "/Groene-koffiebonen/"
+      ],
+      "exclude": "proefpakket",
+      "shipping": [
+        {
+          "to": [
+            "NL"
+          ],
+          "tiers": [
+            {
+              "maxKg": 30,
+              "price": 6.95
+            }
+          ],
+          "freeOver": 150,
+          "estimated": true
+        },
+        {
+          "to": [
+            "BE",
+            "DE"
+          ],
+          "tiers": [
+            {
+              "maxKg": 30,
+              "price": 11.95
+            }
+          ],
+          "freeOver": 150,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "id": "buycoffeecanada",
+      "name": "Buy Coffee Canada",
+      "country": "CA",
+      "currency": "CAD",
+      "inEU": false,
+      "url": "https://buycoffeecanada.com",
+      "platform": "shopify",
+      "collection": "green-coffee-beans",
+      "market": "CA",
+      "shipping": [
+        {
+          "to": [
+            "CA"
+          ],
+          "tiers": [
+            {
+              "maxKg": 30,
+              "price": 9.99
+            }
+          ],
+          "freeOver": 59
+        }
+      ]
     }
   ]
 }

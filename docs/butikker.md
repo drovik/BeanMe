@@ -40,6 +40,7 @@ Koffeinfri kaffe udelades overalt, så den ikke vælges som billigste bønne fra
 | Shokunin Coffee Collective (NL) | Sælger ristet kaffe; kun ét generisk "Green coffee"-produkt. |
 | Fleur de Café (NL) | Odoo-butik; kræver egen henter. |
 | New Orleans Coffee Imports (US) | Wix-butik, produkterne indlæses med JavaScript. |
+| Cafe Imports Europe | Importør til risterier: hele sække på 59–60 kg, og priserne vises kun efter login. Sprunget over. |
 | Nordic Approach (NO) | Importør til risterier (engros), ingen butik med forbrugerpriser. |
 | Kilimanjaro Specialty Coffee | Butikssiden indlæser produkterne med JavaScript; kræver egen henter. Sælger 1, 2 og 5 kg fra Budapest. |
 

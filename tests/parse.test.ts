@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { cremashopCardsToOffers, detectOrigin, detectProcess, parseKg, shopifyProductToOffer } from '../scripts/lib/parse.mjs';
+import {
+  cremashopCardsToOffers, detectOrigin, detectProcess, mergeSizes, parseKg, shopifyProductToOffer, woocommerceProductToOffer,
+} from '../scripts/lib/parse.mjs';
 
 describe('parse helpers', () => {
   it('detects origin, process and weight', () => {
@@ -59,5 +61,30 @@ describe('parse helpers', () => {
         url: 'https://www.cremashop.dk/da/products/crema/green-beans/brazil-santos/1121', inStock: true,
       },
     ]);
+  });
+
+  it('maps a WooCommerce Store API product to an offer', () => {
+    const product = {
+      id: 7, slug: 'peru-oeko', type: 'simple', name: 'Peru Øko Specialty Coffee &#8211; Rå/grøn kaffe 1000 g',
+      permalink: 'https://woo.example/vare/peru-oeko/', weight: '0.0', is_in_stock: false,
+      prices: { price: '24900', currency_minor_unit: 2 },
+    };
+    expect(woocommerceProductToOffer(product, { id: 'w' })).toEqual({
+      id: 'w-peru-oeko', shopId: 'w', name: 'Peru Øko Specialty Coffee – Rå/grøn kaffe 1000 g', origin: 'PE',
+      process: 'other', species: 'arabica', organic: true, packs: [{ kg: 1, price: 249 }],
+      url: 'https://woo.example/vare/peru-oeko/', inStock: false,
+    });
+    const byWeight = woocommerceProductToOffer({ ...product, name: 'Brasil Fazenda', weight: '500' }, { id: 'w' });
+    expect(byWeight?.packs).toEqual([{ kg: 0.5, price: 249 }]);
+    expect(woocommerceProductToOffer({ ...product, name: 'Espressoblend' }, { id: 'w' })).toBeNull();
+  });
+
+  it('merges products that only differ in bag size', () => {
+    const o = (name: string, kg: number, price: number, inStock = true) => ({
+      id: name, shopId: 's', name, origin: 'KE', packs: [{ kg, price }], url: name, inStock,
+    });
+    const merged = mergeSizes([o('Kenya AA 2kg', 2, 398), o('Kenya AA 1kg', 1, 200), o('Kenya AA 4kg', 4, 790, false), o('Peru 1kg', 1, 165)]);
+    expect(merged).toHaveLength(2);
+    expect(merged[0]).toMatchObject({ name: 'Kenya AA', inStock: true, packs: [{ kg: 1, price: 200 }, { kg: 2, price: 398 }] });
   });
 });

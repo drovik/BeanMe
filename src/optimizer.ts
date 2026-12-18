@@ -38,10 +38,12 @@ export function cover(packs: Pack[], needKg: number) {
   return { cost: best[end], kg: end / UNITS_PER_KG, picks };
 }
 
+const ruleFor = (shop: Shop, dest: string) =>
+  shop.shipping.find((r) => r.to.includes(dest)) ?? shop.shipping.find((r) => r.to.includes('*'));
+
 /** Shipping in the shop's currency, or null when the shop does not ship to `dest`. */
 export function shippingCost(shop: Shop, dest: string, weightKg: number, subtotal: number) {
-  const rule =
-    shop.shipping.find((r) => r.to.includes(dest)) ?? shop.shipping.find((r) => r.to.includes('*'));
+  const rule = ruleFor(shop, dest);
   if (!rule || !rule.tiers.length) return null;
   if (rule.freeOver != null && subtotal >= rule.freeOver) return 0;
   const tiers = [...rule.tiers].sort((a, b) => a.maxKg - b.maxKg);
@@ -144,7 +146,8 @@ function buildPlan(lines: Line[], shops: Map<string, Shop>, data: Dataset, req: 
     const goods = ls.reduce((s, l) => s + l.cost, 0);
     const weightKg = ls.reduce((s, l) => s + l.boughtKg, 0);
     const shipping = (shippingCost(shop, req.dest, weightKg, goods / r) ?? 0) * r;
-    return { shop, lines: [...ls], weightKg, goods, shipping };
+    const shippingEstimated = shipping > 0 && !!ruleFor(shop, req.dest)?.estimated;
+    return { shop, lines: [...ls], weightKg, goods, shipping, shippingEstimated };
   });
   const goods = orders.reduce((s, o) => s + o.goods, 0);
   const shipping = orders.reduce((s, o) => s + o.shipping, 0);

@@ -1,5 +1,11 @@
 {
-  "rates": { "DKK": 1, "EUR": 7.46, "SEK": 0.68, "NOK": 0.64, "GBP": 8.9 },
+  "rates": {
+    "DKK": 1,
+    "EUR": 7.46,
+    "SEK": 0.68,
+    "NOK": 0.64,
+    "GBP": 8.9
+  },
   "shops": [
     {
       "id": "gcc",
@@ -11,8 +17,27 @@
       "platform": "shopify",
       "collectionsUrl": "https://greencoffeecollective.com",
       "originCollections": "^green-coffee-beans-from-(.+)$",
+      "processCollections": {
+        "washed": "washed-green-coffee-beans",
+        "natural": "natural-dry-processed-green-coffee-beans",
+        "honey": "honey-processed-green-coffee-beans",
+        "anaerobic": "anaerobic-fermentation"
+      },
       "exclude": "subscription|abonnement|sample|bundle|box",
-      "shipping": [{ "to": ["DK"], "tiers": [{ "maxKg": 20, "price": 69 }], "freeOver": 750 }]
+      "shipping": [
+        {
+          "to": [
+            "DK"
+          ],
+          "tiers": [
+            {
+              "maxKg": 20,
+              "price": 69
+            }
+          ],
+          "freeOver": 750
+        }
+      ]
     },
     {
       "id": "crema",
@@ -22,8 +47,122 @@
       "inEU": true,
       "url": "https://www.cremashop.dk",
       "platform": "cremashop",
-      "paths": ["/da/store/coffee-roasting/green-coffee"],
-      "shipping": [{ "to": ["DK"], "tiers": [{ "maxKg": 20, "price": 38.95 }], "freeOver": 679 }]
+      "paths": [
+        "/da/store/coffee-roasting/green-coffee"
+      ],
+      "shipping": [
+        {
+          "to": [
+            "DK"
+          ],
+          "tiers": [
+            {
+              "maxKg": 20,
+              "price": 38.95
+            }
+          ],
+          "freeOver": 679
+        }
+      ]
+    },
+    {
+      "id": "dinluksus",
+      "name": "Dinluksus Kafferisteri",
+      "country": "DK",
+      "currency": "DKK",
+      "inEU": true,
+      "url": "https://www.dinluksus.dk",
+      "platform": "shopify",
+      "collection": "groenne-kaffeboenner",
+      "mergeSizes": true,
+      "shipping": [
+        {
+          "to": [
+            "DK"
+          ],
+          "tiers": [
+            {
+              "maxKg": 30,
+              "price": 39
+            }
+          ],
+          "freeOver": 600
+        }
+      ]
+    },
+    {
+      "id": "braendeholm",
+      "name": "Brændeholm Risteri",
+      "country": "DK",
+      "currency": "DKK",
+      "inEU": true,
+      "url": "https://braendeholmristeri.dk",
+      "platform": "shopify",
+      "collection": "gronne-kaffebonner",
+      "shipping": [
+        {
+          "to": [
+            "DK"
+          ],
+          "tiers": [
+            {
+              "maxKg": 30,
+              "price": 49
+            }
+          ],
+          "freeOver": 500
+        }
+      ]
+    },
+    {
+      "id": "strandvejs",
+      "name": "Strandvejsristeriet",
+      "country": "DK",
+      "currency": "DKK",
+      "inEU": true,
+      "url": "https://www.strandvejsristeriet.dk",
+      "platform": "woocommerce",
+      "category": "gronne-kaffebonner",
+      "shipping": [
+        {
+          "to": [
+            "DK"
+          ],
+          "tiers": [
+            {
+              "maxKg": 20,
+              "price": 49
+            }
+          ],
+          "freeOver": 395,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "id": "emofabrik",
+      "name": "Emofabrik",
+      "country": "DK",
+      "currency": "DKK",
+      "inEU": true,
+      "url": "https://emofabrik.dk",
+      "platform": "woocommerce",
+      "category": "raa-boenner",
+      "shipping": [
+        {
+          "to": [
+            "DK"
+          ],
+          "tiers": [
+            {
+              "maxKg": 20,
+              "price": 49
+            }
+          ],
+          "freeOver": 600,
+          "estimated": true
+        }
+      ]
     }
   ]
 }

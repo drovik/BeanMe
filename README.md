@@ -20,16 +20,18 @@ npm run build      # produktion i dist/
 ## Prisdata
 
 Appen læser `public/data/offers.json`, som skrives af `npm run data:update` ud fra butikkerne i
-`scripts/shops.config.json`. Lige nu hentes Green Coffee Collective og Crema; flere kandidater står i
+`scripts/shops.config.json`. Lige nu hentes seks butikker; status og flere kandidater står i
 [docs/butikker.md](docs/butikker.md).
 
 Understøttede butikstyper:
 
 - `shopify` – læser butikkens offentlige `products.json`. Med `originCollections` (et regex for butikkens
   lande-kollektioner) bestemmes oprindelseslandet ud fra kollektionen i stedet for at gætte ud fra teksten.
+- `woocommerce` – læser WooCommerce-butikkers offentlige produkt-feed for én kategori.
 - `cremashop` – læser produktkortene på en kategoriside.
 
 Fragtpriser skrives ind pr. butik (pris pr. pakke op til `maxKg`, evt. `freeOver`, i butikkens valuta).
+`"estimated": true` markerer en fragtpris, som er anslået og vises sådan i appen.
 Valutakurser (`rates`, DKK pr. enhed) står i samme fil og er vejledende.
 
 `npm run data:demo` skriver i stedet opdigtede demodata, og appen viser så et banner om det.

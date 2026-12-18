@@ -9,7 +9,7 @@ const ORIGINS = {
   HN: ['honduras'],
   CR: ['costa rica'],
   PE: ['peru'],
-  ID: ['indonesia', 'indonesien', 'sumatra', 'java', 'sulawesi'],
+  ID: ['indonesia', 'indonesien', 'sumatra', 'java', 'sulawesi', 'bali'],
   RW: ['rwanda', 'ruanda'],
   IN: ['india', 'indien'],
   VN: ['vietnam'],
@@ -71,9 +71,8 @@ export function parseKg(text) {
 export function shopifyProductToOffer(product, shop, originHint) {
   const tags = Array.isArray(product.tags) ? product.tags.join(' ') : (product.tags ?? '');
   const head = `${product.title} ${tags} ${product.product_type ?? ''}`;
-  const body = String(product.body_html ?? '').replace(/<[^>]+>/g, ' ');
-  // Product descriptions often mention other countries, so only trust them when the shop has no country collections.
-  const origin = originHint ?? detectOrigin(head) ?? (shop.originCollections ? null : detectOrigin(body));
+  // Only the title, tags and type are trusted: descriptions routinely mention other countries and processes.
+  const origin = originHint ?? detectOrigin(head);
   if (!origin) return null;
   if (shop.exclude && new RegExp(shop.exclude, 'i').test(product.title)) return null;
 
@@ -94,14 +93,12 @@ export function shopifyProductToOffer(product, shop, originHint) {
   if (!inStock) bySize = sizes(false);
   if (!bySize.size) return null;
 
-  let process = detectProcess(head);
-  if (process === 'other') process = detectProcess(body);
   return {
     id: `${shop.id}-${product.handle ?? product.id}`,
     shopId: shop.id,
     name: product.title,
     origin,
-    process,
+    process: detectProcess(head),
     species: has(head, ['robusta', 'canephora']) ? 'robusta' : 'arabica',
     organic: has(head, ['organic', 'økolog', 'øko', 'bio', 'ekolog']),
     packs: [...bySize].map(([kg, price]) => ({ kg, price })).sort((a, b) => a.kg - b.kg),
@@ -137,4 +134,53 @@ export function cremashopCardsToOffers(html, shop) {
     });
   }
   return offers;
+}
+
+const decodeEntities = (t) =>
+  String(t)
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"');
+
+/** One product from the WooCommerce Store API (`/wp-json/wc/store/v1/products`) -> offer, or null. */
+export function woocommerceProductToOffer(product, shop) {
+  if (product.type !== 'simple') return null;
+  const name = decodeEntities(product.name).trim();
+  const origin = detectOrigin(name);
+  const weight = parseFloat(product.weight);
+  // The weight field is in grams or kg depending on the shop's settings.
+  const kg = parseKg(name) ?? (weight > 50 ? weight / 1000 : weight > 0 ? weight : null);
+  const price = Number(product.prices?.price) / 10 ** (product.prices?.currency_minor_unit ?? 2);
+  if (!origin || !kg || !(price > 0)) return null;
+  return {
+    id: `${shop.id}-${product.slug ?? product.id}`,
+    shopId: shop.id,
+    name,
+    origin,
+    process: detectProcess(name),
+    species: has(name, ['robusta']) ? 'robusta' : 'arabica',
+    organic: has(name, ['organic', 'økolog', 'øko']),
+    packs: [{ kg, price }],
+    url: product.permalink,
+    inStock: product.is_in_stock !== false && product.is_purchasable !== false,
+  };
+}
+
+/** For shops that list every bag size as its own product ("Kenya AA 1kg", "Kenya AA 2kg"): merge them into one offer. */
+export function mergeSizes(offers) {
+  const merged = new Map();
+  for (const offer of offers) {
+    const name = offer.name.replace(/[\s,(-]*\d+(?:[.,]\d+)?\s*(?:kg|g)\)?\s*$/i, '').trim();
+    const key = `${offer.shopId}|${name.toLowerCase()}`;
+    const prev = merged.get(key);
+    if (!prev) {
+      merged.set(key, { ...offer, name, packs: [...offer.packs] });
+      continue;
+    }
+    // Sold-out sizes only count when no size of this coffee is in stock.
+    if (offer.inStock && !prev.inStock) Object.assign(prev, { packs: [], inStock: true, url: offer.url, id: offer.id });
+    if (offer.inStock === prev.inStock) prev.packs.push(...offer.packs);
+  }
+  for (const o of merged.values()) o.packs.sort((a, b) => a.kg - b.kg);
+  return [...merged.values()];
 }

@@ -11,7 +11,9 @@
 //   "shipping": [{ "to": ["DK"], "tiers": [{ "maxKg": 20, "price": 59 }], "freeOver": 1000 }]
 // }
 import { readFileSync, writeFileSync } from 'node:fs';
-import { cremashopCardsToOffers, detectOrigin, shopifyProductToOffer } from './lib/parse.mjs';
+import {
+  cremashopCardsToOffers, detectOrigin, mergeSizes, shopifyProductToOffer, woocommerceProductToOffer,
+} from './lib/parse.mjs';
 
 const out = new URL('../public/data/offers.json', import.meta.url);
 const config = JSON.parse(readFileSync(new URL('./shops.config.json', import.meta.url), 'utf8'));
@@ -64,7 +66,31 @@ async function fetchShopify(shop) {
       if (offer && !offers.has(offer.id)) offers.set(offer.id, offer);
     }
   }
-  return [...offers.values()];
+  // Where the title does not name the process, use the shop's own process collections (later entries win).
+  for (const [process, handle] of Object.entries(shop.processCollections ?? {})) {
+    for (const p of await shopifyPages(`${root}/collections/${handle}`, 'products')) {
+      const offer = offers.get(`${shop.id}-${p.handle ?? p.id}`);
+      if (offer && (offer.process === 'other' || process === 'anaerobic')) offer.process = process;
+    }
+  }
+  return shop.mergeSizes ? mergeSizes([...offers.values()]) : [...offers.values()];
+}
+
+async function fetchWooCommerce(shop) {
+  const root = shop.url.replace(/\/$/, '');
+  const offers = [];
+  for (let page = 1; page <= 20; page++) {
+    const products = await getJson(
+      `${root}/wp-json/wc/store/v1/products?per_page=100&page=${page}&category=${encodeURIComponent(shop.category)}`,
+    );
+    for (const p of products) {
+      if (!p.categories?.some((c) => c.slug === shop.category)) continue;
+      const offer = woocommerceProductToOffer(p, shop);
+      if (offer) offers.push(offer);
+    }
+    if (products.length < 100) break;
+  }
+  return offers;
 }
 
 async function fetchCremashop(shop) {
@@ -78,7 +104,7 @@ async function fetchCremashop(shop) {
   return offers;
 }
 
-const platforms = { shopify: fetchShopify, cremashop: fetchCremashop };
+const platforms = { shopify: fetchShopify, woocommerce: fetchWooCommerce, cremashop: fetchCremashop };
 const shops = [];
 const offers = [];
 for (const shop of config.shops) {
@@ -91,7 +117,7 @@ for (const shop of config.shops) {
     const found = await run(shop);
     console.log(`${shop.name}: ${found.length} tilbud`);
     if (!found.length) continue;
-    const { platform, collection, originCollections, collectionsUrl, exclude, paths, ...publicShop } = shop;
+    const { platform, collection, originCollections, collectionsUrl, processCollections, exclude, paths, category, mergeSizes: _merge, ...publicShop } = shop;
     shops.push(publicShop);
     offers.push(...found);
   } catch (err) {

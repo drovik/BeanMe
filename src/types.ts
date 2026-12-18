@@ -26,6 +26,8 @@ export type ShippingRule = {
   tiers: { maxKg: number; price: number }[];
   /** Order subtotal (shop currency) from which shipping is free. */
   freeOver?: number;
+  /** True when the price below the free-shipping limit is a guess, not read from the shop. */
+  estimated?: boolean;
 };
 
 export type Shop = {
@@ -81,6 +83,7 @@ export type ShopOrder = {
   goods: number;
   /** DKK */
   shipping: number;
+  shippingEstimated: boolean;
 };
 
 export type Plan = {

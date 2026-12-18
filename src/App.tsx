@@ -364,8 +364,11 @@ function PlanCard(props: { plan: Plan; parts: BlendPart[]; dest: string; money: 
             ))}
             <li className="ship">
               <div>
-                Fragt
-                <small>{kg(o.weightKg)}</small>
+                Fragt{o.shippingEstimated && ' (anslået)'}
+                <small>
+                  {kg(o.weightKg)}
+                  {o.shippingEstimated && ' · butikken oplyser først prisen ved kassen'}
+                </small>
               </div>
               <span className="num">{o.shipping ? money(o.shipping) : 'Gratis'}</span>
             </li>

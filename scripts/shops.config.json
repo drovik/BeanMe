@@ -1,4 +1,29 @@
 {
   "rates": { "DKK": 1, "EUR": 7.46, "SEK": 0.68, "NOK": 0.64, "GBP": 8.9 },
-  "shops": []
+  "shops": [
+    {
+      "id": "gcc",
+      "name": "Green Coffee Collective",
+      "country": "GB",
+      "currency": "DKK",
+      "inEU": true,
+      "url": "https://greencoffeecollective.com/da-dk",
+      "platform": "shopify",
+      "collectionsUrl": "https://greencoffeecollective.com",
+      "originCollections": "^green-coffee-beans-from-(.+)$",
+      "exclude": "subscription|abonnement|sample|bundle|box",
+      "shipping": [{ "to": ["DK"], "tiers": [{ "maxKg": 20, "price": 69 }], "freeOver": 750 }]
+    },
+    {
+      "id": "crema",
+      "name": "Crema",
+      "country": "FI",
+      "currency": "DKK",
+      "inEU": true,
+      "url": "https://www.cremashop.dk",
+      "platform": "cremashop",
+      "paths": ["/da/store/coffee-roasting/green-coffee"],
+      "shipping": [{ "to": ["DK"], "tiers": [{ "maxKg": 20, "price": 38.95 }], "freeOver": 679 }]
+    }
+  ]
 }

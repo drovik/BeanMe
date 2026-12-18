@@ -19,22 +19,20 @@ npm run build      # produktion i dist/
 
 ## Prisdata
 
-Appen læser `public/data/offers.json`. Lige nu indeholder filen **opdigtede demodata**
-(`npm run data:demo`), og appen viser et banner om det.
+Appen læser `public/data/offers.json`, som skrives af `npm run data:update` ud fra butikkerne i
+`scripts/shops.config.json`. Lige nu hentes Green Coffee Collective og Crema; flere kandidater står i
+[docs/butikker.md](docs/butikker.md).
 
-Rigtige priser hentes med `npm run data:update`, som læser butikkerne i `scripts/shops.config.json`.
-Shopify-butikker understøttes (via deres offentlige `products.json`). Eksempel på en butik:
+Understøttede butikstyper:
 
-```json
-{
-  "id": "minbutik", "name": "Min Butik", "country": "DK", "currency": "DKK", "inEU": true,
-  "url": "https://butik.example", "platform": "shopify", "collection": "raakaffe",
-  "shipping": [{ "to": ["DK"], "tiers": [{ "maxKg": 5, "price": 49 }, { "maxKg": 20, "price": 79 }], "freeOver": 800 }]
-}
-```
+- `shopify` – læser butikkens offentlige `products.json`. Med `originCollections` (et regex for butikkens
+  lande-kollektioner) bestemmes oprindelseslandet ud fra kollektionen i stedet for at gætte ud fra teksten.
+- `cremashop` – læser produktkortene på en kategoriside.
 
-Fragtpriser skrives ind pr. butik (pris pr. pakke op til `maxKg`, i butikkens valuta).
+Fragtpriser skrives ind pr. butik (pris pr. pakke op til `maxKg`, evt. `freeOver`, i butikkens valuta).
 Valutakurser (`rates`, DKK pr. enhed) står i samme fil og er vejledende.
+
+`npm run data:demo` skriver i stedet opdigtede demodata, og appen viser så et banner om det.
 
 ## Udgivelse
 

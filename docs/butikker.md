@@ -11,6 +11,10 @@
 | [Strandvejsristeriet](https://www.strandvejsristeriet.dk/vare-kategori/gronne-kaffebonner/) | Fragtfrit over 395 kr. Prisen under grænsen oplyses først ved kassen; sat til anslået 49 kr. Butikkens sider afviser automatiske besøg, så kun deres produkt-feed læses. |
 | [Emofabrik](https://emofabrik.dk/produkter/kaffe/raa-boenner/) | Fragtfrit fra 600 kr. Prisen under grænsen oplyses først ved kassen; sat til anslået 49 kr. |
 
+| [88 Graines](https://88graines.com) | Sender fra Polen med DPD. Fragt til DK: 13 € (op til 3 kg), 15 € (10 kg), 19 € (20 kg), 27 € (31,5 kg), gratis fra 300 € (deres leveringsside 18.12.2026). Ikke bekræftet, om kaffepriserne er inkl. moms. |
+| [Roast Rebels](https://roastrebels.com/en/green-coffee/) | Sender fra Tyskland, priser inkl. moms. Fragt til DK: 19,90 € (under 5 kg), 24,90 € (under 15 kg), 34,90 € (under 25 kg), 39,90 € derover; gratis over 150 €. |
+| [Café du Jour](https://cafedujour.nl/koffie/ongebrande-koffiebonen) | Kun 1 kg-poser. Billigste fragt til DK ifølge deres oversigt: 7,35 € (1 kg), 13,13 € (10 kg), 16,17 € (20 kg), 32,34 € (40 kg); priserne mellem trinnene er rundet op til næste trin. |
+
 **Undersøgt, men ikke sat op endnu:**
 
 | Butik | Status |
@@ -18,6 +22,7 @@
 | Nørre Snede Kafferisteri | Eget system (Shoporama). Oversigten viser kun fra-priser; hver posestørrelse skal hentes fra produktsiden. |
 | Risteriet.dk | Eget system (SmartWeb), produktlisten indlæses med JavaScript; kræver egen henter. |
 | Kaffeagenterne | Siden har robot-kontrol, som afviser automatiske besøg. |
+| Kilimanjaro Specialty Coffee | Butikssiden indlæser produkterne med JavaScript; kræver egen henter. Sælger 1, 2 og 5 kg fra Budapest. |
 
 **Kandidater** – fundet via websøgning 18.12.2026. Kun læst fra søgeresultater, ikke fra butikkernes egne sider,
 så sortiment, pakkestørrelser og levering til Danmark er ikke bekræftet.
@@ -37,9 +42,6 @@ så sortiment, pakkestørrelser og levering til Danmark er ikke bekræftet.
 
 | Butik | Land | Link | Ifølge søgeresultatet |
 |---|---|---|---|
-| Roast Rebels | CH/DE | https://roastrebels.com/en/green-coffee/ | 1, 5, 15 kg; sender i EU |
-| Café du Jour | NL | https://cafedujour.nl/koffie/ongebrande-koffiebonen | 1 kg, mange lande; butikker i flere EU-lande |
-| Kilimanjaro Specialty Coffee | HU | https://www.coffeekilimanjaro.com/store.html | Afrikanske bønner, 1–20 kg; sender til EU |
 | Café Costal Campesino | ES | https://www.cafecostalcampesino.com/product-page/green-specialty-coffee-europe | 1 kg inkl. fragt i Europa |
 | Quijote-Kaffee | DE | https://www.quijote-kaffee.de/Shop/Sonstiges/Rohkaffee-fuer-Heimroesterinnen/ | 1 og 10 kg, ofte udsolgt |
 | Docklands Coffee | DE | https://docklands-coffee.de/kaffee/rohkaffee/ | 1 kg |

@@ -3,7 +3,7 @@
 const ORIGINS = {
   BR: ['brazil', 'brasil', 'brasilien'],
   CO: ['colombia', 'kolumbien', 'columbia'],
-  ET: ['ethiopia', 'etiopien', 'äthiopien', 'etiopia'],
+  ET: ['ethiopi', 'etiopi', 'äthiopien'],
   KE: ['kenya', 'kenia'],
   GT: ['guatemala'],
   HN: ['honduras'],
@@ -146,7 +146,14 @@ const decodeEntities = (t) =>
 export function woocommerceProductToOffer(product, shop) {
   if (product.type !== 'simple') return null;
   const name = decodeEntities(product.name).trim();
-  const origin = detectOrigin(name);
+  if (shop.exclude && new RegExp(shop.exclude, 'i').test(name)) return null;
+  // Some shops keep country and process in product attributes instead of the title.
+  const attr = (pattern) =>
+    (product.attributes ?? [])
+      .filter((a) => pattern.test(a.name))
+      .flatMap((a) => (a.terms ?? []).map((t) => t.name))
+      .join(' ');
+  const origin = detectOrigin(attr(/country|origin|land|oprindelse/i)) ?? detectOrigin(name);
   const weight = parseFloat(product.weight);
   // The weight field is in grams or kg depending on the shop's settings.
   const kg = parseKg(name) ?? (weight > 50 ? weight / 1000 : weight > 0 ? weight : null);
@@ -157,7 +164,7 @@ export function woocommerceProductToOffer(product, shop) {
     shopId: shop.id,
     name,
     origin,
-    process: detectProcess(name),
+    process: detectProcess(`${name} ${attr(/process|proces/i)}`),
     species: has(name, ['robusta']) ? 'robusta' : 'arabica',
     organic: has(name, ['organic', 'økolog', 'øko']),
     packs: [{ kg, price }],
@@ -183,4 +190,67 @@ export function mergeSizes(offers) {
   }
   for (const o of merged.values()) o.packs.sort((a, b) => a.kg - b.kg);
   return [...merged.values()];
+}
+
+const stripTags = (t) => decodeEntities(t.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+
+/** Product tiles from a Magento category page -> offers. Each product is one bag; the size is in the title. */
+export function magentoListToOffers(html, shop) {
+  const offers = [];
+  for (const item of html.split('product-item-info').slice(1)) {
+    const link = /class="product-item-link"\s+href="([^"]+)">([^<]+)</.exec(item);
+    const price = /data-price-amount="([\d.]+)"/.exec(item);
+    if (!link || !price) continue;
+    const name = stripTags(link[2]);
+    const origin = detectOrigin(name);
+    const kg = parseKg(name);
+    if (!origin || !kg) continue;
+    offers.push({
+      id: `${shop.id}-${link[1].split('/').filter(Boolean).pop()}`,
+      shopId: shop.id,
+      name,
+      origin,
+      process: detectProcess(name),
+      species: has(name, ['robusta']) ? 'robusta' : 'arabica',
+      organic: has(name, ['organic', 'biologisch', 'bio']),
+      packs: [{ kg, price: parseFloat(price[1]) }],
+      url: link[1],
+      inStock: item.includes('tocart'),
+    });
+  }
+  return offers;
+}
+
+/** Product tiles from a Shopware 6 category page -> [{ name, url }]. */
+export function shopwareListing(html) {
+  const products = [];
+  for (const box of html.split('class="card product-box').slice(1)) {
+    const name = /&quot;name&quot;:&quot;(.*?)&quot;\}/.exec(box);
+    const url = /<a[^>]*href="(https?:[^"]+)"[^>]*class="[^"]*product-name|class="[^"]*product-name[^"]*"[^>]*href="(https?:[^"]+)"/.exec(box);
+    if (!name || !url) continue;
+    products.push({ name: JSON.parse(`"${decodeEntities(name[1])}"`), url: url[1] ?? url[2] });
+  }
+  return products;
+}
+
+/** A Shopware 6 product page -> the shown variant's price plus the size options that can be switched to. */
+export function shopwareProductPage(html) {
+  const price = /property="product:price:amount"\s+content="([\d.]+)"/.exec(html);
+  const sw = /data-variant-switch-options="([^"]+)"/.exec(html);
+  const options = [];
+  const re = /<input type="radio"\s+name="([0-9a-f]+)"\s+value="([0-9a-f]+)"([^>]*product-detail-configurator-option-input[^>]*)>\s*<label[^>]*>([\s\S]*?)<\/label>/g;
+  for (let m; (m = re.exec(html)); ) {
+    options.push({
+      group: m[1],
+      id: m[2],
+      kg: parseKg(stripTags(m[4])),
+      available: /is-combinable/.test(m[3]),
+      selected: /checked/.test(m[3]),
+    });
+  }
+  return {
+    price: price ? parseFloat(price[1]) : null,
+    switchUrl: sw ? JSON.parse(decodeEntities(sw[1])).url : null,
+    options,
+  };
 }

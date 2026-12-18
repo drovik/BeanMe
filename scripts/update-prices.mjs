@@ -12,7 +12,8 @@
 // }
 import { readFileSync, writeFileSync } from 'node:fs';
 import {
-  cremashopCardsToOffers, detectOrigin, mergeSizes, shopifyProductToOffer, woocommerceProductToOffer,
+  cremashopCardsToOffers, detectOrigin, detectProcess, magentoListToOffers, mergeSizes, shopifyProductToOffer,
+  shopwareListing, shopwareProductPage, woocommerceProductToOffer,
 } from './lib/parse.mjs';
 
 const out = new URL('../public/data/offers.json', import.meta.url);
@@ -93,18 +94,73 @@ async function fetchWooCommerce(shop) {
   return offers;
 }
 
-async function fetchCremashop(shop) {
+async function getText(url) {
+  await pause(300);
+  const res = await fetch(url, { headers });
+  if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
+  return res.text();
+}
+
+// Shops where a category page lists every product with its price.
+const fetchPages = (parse) => async (shop) => {
+  const offers = [];
+  for (const path of shop.paths) offers.push(...parse(await getText(new URL(path, shop.url)), shop));
+  return offers;
+};
+
+async function fetchShopware(shop) {
   const offers = [];
   for (const path of shop.paths) {
-    await pause(300);
-    const res = await fetch(new URL(path, shop.url), { headers });
-    if (!res.ok) throw new Error(`HTTP ${res.status} for ${path}`);
-    offers.push(...cremashopCardsToOffers(await res.text(), shop));
+    const products = [];
+    for (let page = 1; page <= 20; page++) {
+      const found = shopwareListing(await getText(`${new URL(path, shop.url)}?p=${page}`));
+      const fresh = found.filter((f) => !products.some((p) => p.url === f.url));
+      products.push(...fresh);
+      if (!fresh.length) break;
+    }
+    for (const { name, url } of products) {
+      const origin = detectOrigin(name);
+      if (!origin) continue;
+      // The category page only shows the smallest bag: each other size has its own page, found via the switch endpoint.
+      const page = shopwareProductPage(await getText(url));
+      const sizes = (onlyAvailable) => page.options.filter((o) => o.kg && (!onlyAvailable || o.available));
+      const inStock = sizes(true).length > 0;
+      const packs = [];
+      for (const o of sizes(inStock)) {
+        let price = page.price;
+        if (!o.selected) {
+          if (!page.switchUrl) continue;
+          const query = new URLSearchParams({ options: JSON.stringify({ [o.group]: o.id }), switched: o.group });
+          const variant = await getJson(`${page.switchUrl}?${query}`);
+          price = shopwareProductPage(await getText(variant.url)).price;
+        }
+        if (price > 0) packs.push({ kg: o.kg, price });
+      }
+      if (!packs.length) continue;
+      offers.push({
+        id: `${shop.id}-${url.split('/').filter(Boolean).pop()}`,
+        shopId: shop.id,
+        name,
+        origin,
+        process: detectProcess(name),
+        species: /robusta/i.test(name) ? 'robusta' : 'arabica',
+        organic: /organic|\bbio\b/i.test(name),
+        packs: packs.sort((a, b) => a.kg - b.kg),
+        url,
+        inStock,
+      });
+    }
   }
   return offers;
 }
 
-const platforms = { shopify: fetchShopify, woocommerce: fetchWooCommerce, cremashop: fetchCremashop };
+const platforms = {
+  shopify: fetchShopify,
+  woocommerce: fetchWooCommerce,
+  shopware: fetchShopware,
+  cremashop: fetchPages(cremashopCardsToOffers),
+  magento: fetchPages(magentoListToOffers),
+};
 const shops = [];
 const offers = [];
 for (const shop of config.shops) {

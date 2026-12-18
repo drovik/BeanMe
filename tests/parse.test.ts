@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
-  cremashopCardsToOffers, detectOrigin, detectProcess, mergeSizes, parseKg, shopifyProductToOffer, woocommerceProductToOffer,
+  cremashopCardsToOffers, detectOrigin, detectProcess, magentoListToOffers, mergeSizes, parseKg, shopifyProductToOffer,
+  shopwareListing, shopwareProductPage, woocommerceProductToOffer,
 } from '../scripts/lib/parse.mjs';
 
 describe('parse helpers', () => {
@@ -86,5 +87,45 @@ describe('parse helpers', () => {
     const merged = mergeSizes([o('Kenya AA 2kg', 2, 398), o('Kenya AA 1kg', 1, 200), o('Kenya AA 4kg', 4, 790, false), o('Peru 1kg', 1, 165)]);
     expect(merged).toHaveLength(2);
     expect(merged[0]).toMatchObject({ name: 'Kenya AA', inStock: true, packs: [{ kg: 1, price: 200 }, { kg: 2, price: 398 }] });
+  });
+
+  it('reads country and process from WooCommerce attributes before the title', () => {
+    const offer = woocommerceProductToOffer(
+      {
+        slug: 'x', type: 'simple', name: 'Ethiopian variety / Washed', permalink: 'u', weight: '1',
+        prices: { price: '2360', currency_minor_unit: 2 },
+        attributes: [{ name: 'Country of origin', terms: [{ name: 'Guatemala' }] }, { name: 'process', terms: [{ name: 'Honey' }] }],
+      },
+      { id: 'w', exclude: 'sample' },
+    );
+    expect(offer).toMatchObject({ origin: 'GT', process: 'honey', packs: [{ kg: 1, price: 23.6 }] });
+    expect(woocommerceProductToOffer({ type: 'simple', name: 'Sample – Peru (50g)' }, { id: 'w', exclude: 'sample' })).toBeNull();
+  });
+
+  it('reads Magento category tiles', () => {
+    const html = `<li class="item product-item-info product-item"><button class="action tocart"></button>
+      <a class="product-item-link" href="https://m.example/ethiopie-yirgacheffe-1-kilo">Ethiopie Arabica Yirgacheffe - ongebrande koffiebonen - 1 kilo</a>
+      <div class="price-box" data-price-amount="22.64"></div></li>`;
+    expect(magentoListToOffers(html, { id: 'm' })).toMatchObject([
+      { id: 'm-ethiopie-yirgacheffe-1-kilo', origin: 'ET', packs: [{ kg: 1, price: 22.64 }], inStock: true },
+    ]);
+  });
+
+  it('reads Shopware listings and product pages', () => {
+    const tile = `<div class="card product-box box-standard" data-product-information="{&quot;id&quot;:&quot;1&quot;,&quot;name&quot;:&quot;Honduras Cop\\u00e1n&quot;}">
+      <a href="https://s.example/en/honduras/" class="product-name">x</a></div>`;
+    expect(shopwareListing(tile)).toEqual([{ name: 'Honduras Copán', url: 'https://s.example/en/honduras/' }]);
+    const page = `<meta property="product:price:amount"
+          content="22.9"> <div data-variant-switch-options="{&quot;url&quot;:&quot;https:\\/\\/s.example\\/switch&quot;}"></div>
+      <input type="radio" name="aa" value="b1" class="product-detail-configurator-option-input is-combinable btn-check" checked="checked"> <label for="x"> 1kg </label>
+      <input type="radio" name="aa" value="b2" class="product-detail-configurator-option-input btn-check"> <label for="y"><span>5kg</span></label>`;
+    expect(shopwareProductPage(page)).toEqual({
+      price: 22.9,
+      switchUrl: 'https://s.example/switch',
+      options: [
+        { group: 'aa', id: 'b1', kg: 1, available: true, selected: true },
+        { group: 'aa', id: 'b2', kg: 5, available: false, selected: false },
+      ],
+    });
   });
 });

@@ -163,6 +163,329 @@
           "estimated": true
         }
       ]
+    },
+    {
+      "id": "88graines",
+      "name": "88 Graines",
+      "country": "PL",
+      "currency": "EUR",
+      "inEU": true,
+      "url": "https://88graines.com",
+      "platform": "woocommerce",
+      "category": "coffee",
+      "exclude": "sample",
+      "shipping": [
+        {
+          "to": [
+            "PL"
+          ],
+          "tiers": [
+            {
+              "maxKg": 3,
+              "price": 5
+            },
+            {
+              "maxKg": 10,
+              "price": 6
+            },
+            {
+              "maxKg": 20,
+              "price": 7
+            },
+            {
+              "maxKg": 31.5,
+              "price": 10
+            }
+          ],
+          "freeOver": 300
+        },
+        {
+          "to": [
+            "CZ",
+            "LT",
+            "SK",
+            "HU"
+          ],
+          "tiers": [
+            {
+              "maxKg": 3,
+              "price": 8
+            },
+            {
+              "maxKg": 10,
+              "price": 10
+            },
+            {
+              "maxKg": 20,
+              "price": 12
+            },
+            {
+              "maxKg": 31.5,
+              "price": 16
+            }
+          ],
+          "freeOver": 300
+        },
+        {
+          "to": [
+            "AT",
+            "NL",
+            "LV",
+            "DE",
+            "BE",
+            "FR",
+            "LU"
+          ],
+          "tiers": [
+            {
+              "maxKg": 3,
+              "price": 8
+            },
+            {
+              "maxKg": 10,
+              "price": 12
+            },
+            {
+              "maxKg": 20,
+              "price": 14
+            },
+            {
+              "maxKg": 31.5,
+              "price": 20
+            }
+          ],
+          "freeOver": 300
+        },
+        {
+          "to": [
+            "HR",
+            "DK",
+            "PT",
+            "SI",
+            "BG",
+            "ES",
+            "IE",
+            "RO",
+            "SE",
+            "IT",
+            "EE"
+          ],
+          "tiers": [
+            {
+              "maxKg": 3,
+              "price": 13
+            },
+            {
+              "maxKg": 10,
+              "price": 15
+            },
+            {
+              "maxKg": 20,
+              "price": 19
+            },
+            {
+              "maxKg": 31.5,
+              "price": 27
+            }
+          ],
+          "freeOver": 300
+        },
+        {
+          "to": [
+            "FI",
+            "GR"
+          ],
+          "tiers": [
+            {
+              "maxKg": 3,
+              "price": 18
+            },
+            {
+              "maxKg": 10,
+              "price": 23
+            },
+            {
+              "maxKg": 20,
+              "price": 28
+            },
+            {
+              "maxKg": 31.5,
+              "price": 40
+            }
+          ],
+          "freeOver": 300
+        }
+      ]
+    },
+    {
+      "id": "roastrebels",
+      "name": "Roast Rebels",
+      "country": "DE",
+      "currency": "EUR",
+      "inEU": true,
+      "url": "https://roastrebels.com",
+      "platform": "shopware",
+      "paths": [
+        "/en/green-coffee/"
+      ],
+      "shipping": [
+        {
+          "to": [
+            "DE"
+          ],
+          "tiers": [
+            {
+              "maxKg": 4.9,
+              "price": 7.49
+            },
+            {
+              "maxKg": 14.9,
+              "price": 9.9
+            },
+            {
+              "maxKg": 24.9,
+              "price": 19.9
+            },
+            {
+              "maxKg": 31.5,
+              "price": 24.9
+            }
+          ],
+          "freeOver": 150
+        },
+        {
+          "to": [
+            "BE",
+            "DK",
+            "FR",
+            "LU",
+            "NL",
+            "AT",
+            "PL",
+            "CZ"
+          ],
+          "tiers": [
+            {
+              "maxKg": 4.9,
+              "price": 19.9
+            },
+            {
+              "maxKg": 14.9,
+              "price": 24.9
+            },
+            {
+              "maxKg": 24.9,
+              "price": 34.9
+            },
+            {
+              "maxKg": 31.5,
+              "price": 39.9
+            }
+          ],
+          "freeOver": 150
+        },
+        {
+          "to": [
+            "BG",
+            "EE",
+            "GR",
+            "IE",
+            "IT",
+            "HR",
+            "LV",
+            "LT",
+            "MT",
+            "PT",
+            "RO",
+            "SI",
+            "SK",
+            "ES",
+            "HU",
+            "CY"
+          ],
+          "tiers": [
+            {
+              "maxKg": 4.9,
+              "price": 24.9
+            },
+            {
+              "maxKg": 14.9,
+              "price": 34.9
+            },
+            {
+              "maxKg": 24.9,
+              "price": 44.9
+            },
+            {
+              "maxKg": 31.5,
+              "price": 49.9
+            }
+          ],
+          "freeOver": 150
+        },
+        {
+          "to": [
+            "FI",
+            "SE"
+          ],
+          "tiers": [
+            {
+              "maxKg": 4.9,
+              "price": 29.9
+            },
+            {
+              "maxKg": 14.9,
+              "price": 39.9
+            },
+            {
+              "maxKg": 24.9,
+              "price": 54.9
+            },
+            {
+              "maxKg": 31.5,
+              "price": 59.9
+            }
+          ],
+          "freeOver": 150
+        }
+      ]
+    },
+    {
+      "id": "cafedujour",
+      "name": "Café du Jour",
+      "country": "NL",
+      "currency": "EUR",
+      "inEU": true,
+      "url": "https://cafedujour.nl",
+      "platform": "magento",
+      "paths": [
+        "/koffie/ongebrande-koffiebonen"
+      ],
+      "shipping": [
+        {
+          "to": [
+            "DK"
+          ],
+          "tiers": [
+            {
+              "maxKg": 1,
+              "price": 7.35
+            },
+            {
+              "maxKg": 10,
+              "price": 13.13
+            },
+            {
+              "maxKg": 20,
+              "price": 16.17
+            },
+            {
+              "maxKg": 40,
+              "price": 32.34
+            }
+          ]
+        }
+      ]
     }
   ]
 }

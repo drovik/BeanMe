@@ -1,0 +1,3042 @@
+{
+ "demo": true,
+ "updated": "2026-12-18",
+ "rates": {
+  "DKK": 1,
+  "EUR": 7.46,
+  "SEK": 0.68,
+  "NOK": 0.64,
+  "GBP": 8.9
+ },
+ "shops": [
+  {
+   "id": "demo-kbh",
+   "name": "Demo Bønnelager København",
+   "country": "DK",
+   "currency": "DKK",
+   "inEU": true,
+   "shipping": [
+    {
+     "to": [
+      "DK"
+     ],
+     "tiers": [
+      {
+       "maxKg": 5,
+       "price": 49
+      },
+      {
+       "maxKg": 20,
+       "price": 79
+      }
+     ],
+     "freeOver": 800
+    },
+    {
+     "to": [
+      "SE",
+      "NO",
+      "FI"
+     ],
+     "tiers": [
+      {
+       "maxKg": 5,
+       "price": 119
+      },
+      {
+       "maxKg": 20,
+       "price": 199
+      }
+     ]
+    }
+   ],
+   "url": "https://example.com/demo-kbh"
+  },
+  {
+   "id": "demo-aar",
+   "name": "Demo Råkaffe Aarhus",
+   "country": "DK",
+   "currency": "DKK",
+   "inEU": true,
+   "shipping": [
+    {
+     "to": [
+      "DK"
+     ],
+     "tiers": [
+      {
+       "maxKg": 10,
+       "price": 59
+      },
+      {
+       "maxKg": 30,
+       "price": 99
+      }
+     ],
+     "freeOver": 1500
+    }
+   ],
+   "url": "https://example.com/demo-aar"
+  },
+  {
+   "id": "demo-ham",
+   "name": "Demo Rohkaffee Hamburg",
+   "country": "DE",
+   "currency": "EUR",
+   "inEU": true,
+   "shipping": [
+    {
+     "to": [
+      "DE"
+     ],
+     "tiers": [
+      {
+       "maxKg": 31,
+       "price": 5.9
+      }
+     ],
+     "freeOver": 80
+    },
+    {
+     "to": [
+      "DK",
+      "NL",
+      "BE",
+      "AT",
+      "FR",
+      "PL",
+      "SE",
+      "FI"
+     ],
+     "tiers": [
+      {
+       "maxKg": 10,
+       "price": 14.9
+      },
+      {
+       "maxKg": 31,
+       "price": 22.9
+      }
+     ]
+    }
+   ],
+   "url": "https://example.com/demo-ham"
+  },
+  {
+   "id": "demo-rot",
+   "name": "Demo Groene Bonen Rotterdam",
+   "country": "NL",
+   "currency": "EUR",
+   "inEU": true,
+   "shipping": [
+    {
+     "to": [
+      "NL",
+      "BE"
+     ],
+     "tiers": [
+      {
+       "maxKg": 30,
+       "price": 6.95
+      }
+     ]
+    },
+    {
+     "to": [
+      "DK",
+      "DE",
+      "SE",
+      "FI",
+      "FR",
+      "AT",
+      "PL"
+     ],
+     "tiers": [
+      {
+       "maxKg": 5,
+       "price": 16.5
+      },
+      {
+       "maxKg": 15,
+       "price": 24.5
+      },
+      {
+       "maxKg": 30,
+       "price": 34
+      }
+     ]
+    }
+   ],
+   "url": "https://example.com/demo-rot"
+  },
+  {
+   "id": "demo-mal",
+   "name": "Demo Råkaffe Malmö",
+   "country": "SE",
+   "currency": "SEK",
+   "inEU": true,
+   "shipping": [
+    {
+     "to": [
+      "SE"
+     ],
+     "tiers": [
+      {
+       "maxKg": 20,
+       "price": 79
+      }
+     ],
+     "freeOver": 1200
+    },
+    {
+     "to": [
+      "DK",
+      "FI",
+      "NO"
+     ],
+     "tiers": [
+      {
+       "maxKg": 10,
+       "price": 149
+      },
+      {
+       "maxKg": 20,
+       "price": 229
+      }
+     ]
+    }
+   ],
+   "url": "https://example.com/demo-mal"
+  },
+  {
+   "id": "demo-lon",
+   "name": "Demo Green Beans London",
+   "country": "GB",
+   "currency": "GBP",
+   "inEU": false,
+   "shipping": [
+    {
+     "to": [
+      "GB"
+     ],
+     "tiers": [
+      {
+       "maxKg": 30,
+       "price": 4.95
+      }
+     ]
+    },
+    {
+     "to": [
+      "DK",
+      "NO",
+      "SE",
+      "NO",
+      "FI",
+      "DE",
+      "NL",
+      "BE",
+      "FR",
+      "AT",
+      "PL"
+     ],
+     "tiers": [
+      {
+       "maxKg": 10,
+       "price": 24
+      },
+      {
+       "maxKg": 30,
+       "price": 39
+      }
+     ]
+    }
+   ],
+   "url": "https://example.com/demo-lon"
+  }
+ ],
+ "offers": [
+  {
+   "id": "demo-kbh-br-0",
+   "shopId": "demo-kbh",
+   "name": "Sul de Minas natural øko",
+   "origin": "BR",
+   "region": "Sul de Minas",
+   "process": "natural",
+   "species": "arabica",
+   "organic": true,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 91
+    },
+    {
+     "kg": 5,
+     "price": 424
+    },
+    {
+     "kg": 10,
+     "price": 802
+    },
+    {
+     "kg": 25,
+     "price": 1868
+    }
+   ],
+   "url": "https://example.com/demo-kbh",
+   "inStock": true
+  },
+  {
+   "id": "demo-kbh-br-1",
+   "shopId": "demo-kbh",
+   "name": "Mogiana anaerob",
+   "origin": "BR",
+   "region": "Mogiana",
+   "process": "anaerobic",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 119
+    },
+    {
+     "kg": 5,
+     "price": 554
+    },
+    {
+     "kg": 10,
+     "price": 1049
+    }
+   ],
+   "url": "https://example.com/demo-kbh",
+   "inStock": true
+  },
+  {
+   "id": "demo-kbh-co-2",
+   "shopId": "demo-kbh",
+   "name": "Tolima vasket",
+   "origin": "CO",
+   "region": "Tolima",
+   "process": "washed",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 116
+    },
+    {
+     "kg": 5,
+     "price": 540
+    },
+    {
+     "kg": 10,
+     "price": 1023
+    }
+   ],
+   "url": "https://example.com/demo-kbh",
+   "inStock": true
+  },
+  {
+   "id": "demo-kbh-co-3",
+   "shopId": "demo-kbh",
+   "name": "Tolima natural",
+   "origin": "CO",
+   "region": "Tolima",
+   "process": "natural",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 118
+    },
+    {
+     "kg": 5,
+     "price": 550
+    },
+    {
+     "kg": 10,
+     "price": 1040
+    },
+    {
+     "kg": 25,
+     "price": 2423
+    }
+   ],
+   "url": "https://example.com/demo-kbh",
+   "inStock": true
+  },
+  {
+   "id": "demo-kbh-et-4",
+   "shopId": "demo-kbh",
+   "name": "Guji vasket",
+   "origin": "ET",
+   "region": "Guji",
+   "process": "washed",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 132
+    },
+    {
+     "kg": 5,
+     "price": 613
+    },
+    {
+     "kg": 10,
+     "price": 1159
+    }
+   ],
+   "url": "https://example.com/demo-kbh",
+   "inStock": true
+  },
+  {
+   "id": "demo-kbh-et-5",
+   "shopId": "demo-kbh",
+   "name": "Guji natural",
+   "origin": "ET",
+   "region": "Guji",
+   "process": "natural",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 133
+    },
+    {
+     "kg": 5,
+     "price": 616
+    },
+    {
+     "kg": 10,
+     "price": 1166
+    }
+   ],
+   "url": "https://example.com/demo-kbh",
+   "inStock": true
+  },
+  {
+   "id": "demo-kbh-hn-6",
+   "shopId": "demo-kbh",
+   "name": "Copán honey",
+   "origin": "HN",
+   "region": "Copán",
+   "process": "honey",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 107
+    },
+    {
+     "kg": 5,
+     "price": 496
+    },
+    {
+     "kg": 10,
+     "price": 939
+    },
+    {
+     "kg": 25,
+     "price": 2187
+    }
+   ],
+   "url": "https://example.com/demo-kbh",
+   "inStock": true
+  },
+  {
+   "id": "demo-kbh-hn-7",
+   "shopId": "demo-kbh",
+   "name": "Marcala vasket",
+   "origin": "HN",
+   "region": "Marcala",
+   "process": "washed",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 107
+    },
+    {
+     "kg": 5,
+     "price": 496
+    },
+    {
+     "kg": 10,
+     "price": 938
+    }
+   ],
+   "url": "https://example.com/demo-kbh",
+   "inStock": true
+  },
+  {
+   "id": "demo-kbh-cr-8",
+   "shopId": "demo-kbh",
+   "name": "Tarrazú natural",
+   "origin": "CR",
+   "region": "Tarrazú",
+   "process": "natural",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 146
+    },
+    {
+     "kg": 5,
+     "price": 681
+    },
+    {
+     "kg": 10,
+     "price": 1289
+    },
+    {
+     "kg": 25,
+     "price": 3003
+    }
+   ],
+   "url": "https://example.com/demo-kbh",
+   "inStock": true
+  },
+  {
+   "id": "demo-kbh-pe-9",
+   "shopId": "demo-kbh",
+   "name": "Cajamarca honey",
+   "origin": "PE",
+   "region": "Cajamarca",
+   "process": "honey",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 114
+    },
+    {
+     "kg": 5,
+     "price": 531
+    },
+    {
+     "kg": 10,
+     "price": 1004
+    },
+    {
+     "kg": 25,
+     "price": 2339
+    }
+   ],
+   "url": "https://example.com/demo-kbh",
+   "inStock": true
+  },
+  {
+   "id": "demo-kbh-pe-10",
+   "shopId": "demo-kbh",
+   "name": "Cajamarca natural",
+   "origin": "PE",
+   "region": "Cajamarca",
+   "process": "natural",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 101
+    },
+    {
+     "kg": 5,
+     "price": 468
+    },
+    {
+     "kg": 10,
+     "price": 885
+    },
+    {
+     "kg": 25,
+     "price": 2062
+    }
+   ],
+   "url": "https://example.com/demo-kbh",
+   "inStock": true
+  },
+  {
+   "id": "demo-kbh-id-11",
+   "shopId": "demo-kbh",
+   "name": "Sumatra Mandheling honey",
+   "origin": "ID",
+   "region": "Sumatra Mandheling",
+   "process": "honey",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 122
+    },
+    {
+     "kg": 5,
+     "price": 567
+    },
+    {
+     "kg": 10,
+     "price": 1073
+    },
+    {
+     "kg": 25,
+     "price": 2500
+    }
+   ],
+   "url": "https://example.com/demo-kbh",
+   "inStock": true
+  },
+  {
+   "id": "demo-kbh-rw-12",
+   "shopId": "demo-kbh",
+   "name": "Nyamasheke natural",
+   "origin": "RW",
+   "region": "Nyamasheke",
+   "process": "natural",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 120
+    },
+    {
+     "kg": 5,
+     "price": 557
+    },
+    {
+     "kg": 10,
+     "price": 1055
+    },
+    {
+     "kg": 25,
+     "price": 2458
+    }
+   ],
+   "url": "https://example.com/demo-kbh",
+   "inStock": true
+  },
+  {
+   "id": "demo-kbh-in-13",
+   "shopId": "demo-kbh",
+   "name": "Kaapi Royale vasket",
+   "origin": "IN",
+   "region": "Kaapi Royale",
+   "process": "washed",
+   "species": "robusta",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 84
+    },
+    {
+     "kg": 5,
+     "price": 389
+    },
+    {
+     "kg": 10,
+     "price": 735
+    }
+   ],
+   "url": "https://example.com/demo-kbh",
+   "inStock": true
+  },
+  {
+   "id": "demo-kbh-ug-14",
+   "shopId": "demo-kbh",
+   "name": "Bugisu vasket",
+   "origin": "UG",
+   "region": "Bugisu",
+   "process": "washed",
+   "species": "robusta",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 73
+    },
+    {
+     "kg": 5,
+     "price": 337
+    },
+    {
+     "kg": 10,
+     "price": 638
+    },
+    {
+     "kg": 25,
+     "price": 1487
+    }
+   ],
+   "url": "https://example.com/demo-kbh",
+   "inStock": true
+  },
+  {
+   "id": "demo-aar-br-15",
+   "shopId": "demo-aar",
+   "name": "Sul de Minas honey",
+   "origin": "BR",
+   "region": "Sul de Minas",
+   "process": "honey",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 87
+    },
+    {
+     "kg": 5,
+     "price": 405
+    },
+    {
+     "kg": 10,
+     "price": 767
+    },
+    {
+     "kg": 25,
+     "price": 1787
+    }
+   ],
+   "url": "https://example.com/demo-aar",
+   "inStock": true
+  },
+  {
+   "id": "demo-aar-co-16",
+   "shopId": "demo-aar",
+   "name": "Nariño anaerob",
+   "origin": "CO",
+   "region": "Nariño",
+   "process": "anaerobic",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 143
+    },
+    {
+     "kg": 5,
+     "price": 665
+    },
+    {
+     "kg": 10,
+     "price": 1258
+    },
+    {
+     "kg": 25,
+     "price": 2930
+    }
+   ],
+   "url": "https://example.com/demo-aar",
+   "inStock": true
+  },
+  {
+   "id": "demo-aar-co-17",
+   "shopId": "demo-aar",
+   "name": "Tolima natural",
+   "origin": "CO",
+   "region": "Tolima",
+   "process": "natural",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 113
+    },
+    {
+     "kg": 5,
+     "price": 524
+    },
+    {
+     "kg": 10,
+     "price": 991
+    }
+   ],
+   "url": "https://example.com/demo-aar",
+   "inStock": true
+  },
+  {
+   "id": "demo-aar-et-18",
+   "shopId": "demo-aar",
+   "name": "Sidamo honey øko",
+   "origin": "ET",
+   "region": "Sidamo",
+   "process": "honey",
+   "species": "arabica",
+   "organic": true,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 135
+    },
+    {
+     "kg": 5,
+     "price": 626
+    },
+    {
+     "kg": 10,
+     "price": 1185
+    }
+   ],
+   "url": "https://example.com/demo-aar",
+   "inStock": true
+  },
+  {
+   "id": "demo-aar-gt-19",
+   "shopId": "demo-aar",
+   "name": "Antigua natural",
+   "origin": "GT",
+   "region": "Antigua",
+   "process": "natural",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 104
+    },
+    {
+     "kg": 5,
+     "price": 484
+    },
+    {
+     "kg": 10,
+     "price": 915
+    }
+   ],
+   "url": "https://example.com/demo-aar",
+   "inStock": true
+  },
+  {
+   "id": "demo-aar-gt-20",
+   "shopId": "demo-aar",
+   "name": "Huehuetenango vasket",
+   "origin": "GT",
+   "region": "Huehuetenango",
+   "process": "washed",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 114
+    },
+    {
+     "kg": 5,
+     "price": 532
+    },
+    {
+     "kg": 10,
+     "price": 1007
+    }
+   ],
+   "url": "https://example.com/demo-aar",
+   "inStock": true
+  },
+  {
+   "id": "demo-aar-hn-21",
+   "shopId": "demo-aar",
+   "name": "Marcala natural",
+   "origin": "HN",
+   "region": "Marcala",
+   "process": "natural",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 95
+    },
+    {
+     "kg": 5,
+     "price": 443
+    },
+    {
+     "kg": 10,
+     "price": 839
+    }
+   ],
+   "url": "https://example.com/demo-aar",
+   "inStock": true
+  },
+  {
+   "id": "demo-aar-cr-22",
+   "shopId": "demo-aar",
+   "name": "Tarrazú anaerob",
+   "origin": "CR",
+   "region": "Tarrazú",
+   "process": "anaerobic",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 161
+    },
+    {
+     "kg": 5,
+     "price": 750
+    },
+    {
+     "kg": 10,
+     "price": 1419
+    }
+   ],
+   "url": "https://example.com/demo-aar",
+   "inStock": false
+  },
+  {
+   "id": "demo-aar-cr-23",
+   "shopId": "demo-aar",
+   "name": "Tarrazú natural",
+   "origin": "CR",
+   "region": "Tarrazú",
+   "process": "natural",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 115
+    },
+    {
+     "kg": 5,
+     "price": 536
+    },
+    {
+     "kg": 10,
+     "price": 1014
+    },
+    {
+     "kg": 25,
+     "price": 2362
+    }
+   ],
+   "url": "https://example.com/demo-aar",
+   "inStock": true
+  },
+  {
+   "id": "demo-aar-pe-24",
+   "shopId": "demo-aar",
+   "name": "Cusco natural",
+   "origin": "PE",
+   "region": "Cusco",
+   "process": "natural",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 101
+    },
+    {
+     "kg": 5,
+     "price": 468
+    },
+    {
+     "kg": 10,
+     "price": 886
+    },
+    {
+     "kg": 25,
+     "price": 2064
+    }
+   ],
+   "url": "https://example.com/demo-aar",
+   "inStock": true
+  },
+  {
+   "id": "demo-aar-id-25",
+   "shopId": "demo-aar",
+   "name": "Java anaerob",
+   "origin": "ID",
+   "region": "Java",
+   "process": "anaerobic",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 152
+    },
+    {
+     "kg": 5,
+     "price": 709
+    },
+    {
+     "kg": 10,
+     "price": 1342
+    }
+   ],
+   "url": "https://example.com/demo-aar",
+   "inStock": true
+  },
+  {
+   "id": "demo-aar-in-26",
+   "shopId": "demo-aar",
+   "name": "Cherry AA vasket",
+   "origin": "IN",
+   "region": "Cherry AA",
+   "process": "washed",
+   "species": "robusta",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 80
+    },
+    {
+     "kg": 5,
+     "price": 371
+    },
+    {
+     "kg": 10,
+     "price": 701
+    }
+   ],
+   "url": "https://example.com/demo-aar",
+   "inStock": true
+  },
+  {
+   "id": "demo-aar-in-27",
+   "shopId": "demo-aar",
+   "name": "Kaapi Royale natural",
+   "origin": "IN",
+   "region": "Kaapi Royale",
+   "process": "natural",
+   "species": "robusta",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 83
+    },
+    {
+     "kg": 5,
+     "price": 388
+    },
+    {
+     "kg": 10,
+     "price": 734
+    }
+   ],
+   "url": "https://example.com/demo-aar",
+   "inStock": true
+  },
+  {
+   "id": "demo-aar-vn-28",
+   "shopId": "demo-aar",
+   "name": "Dak Lak natural",
+   "origin": "VN",
+   "region": "Dak Lak",
+   "process": "natural",
+   "species": "robusta",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 65
+    },
+    {
+     "kg": 5,
+     "price": 305
+    },
+    {
+     "kg": 10,
+     "price": 576
+    },
+    {
+     "kg": 25,
+     "price": 1342
+    }
+   ],
+   "url": "https://example.com/demo-aar",
+   "inStock": true
+  },
+  {
+   "id": "demo-aar-vn-29",
+   "shopId": "demo-aar",
+   "name": "Dak Lak natural",
+   "origin": "VN",
+   "region": "Dak Lak",
+   "process": "natural",
+   "species": "robusta",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 60
+    },
+    {
+     "kg": 5,
+     "price": 280
+    },
+    {
+     "kg": 10,
+     "price": 530
+    },
+    {
+     "kg": 25,
+     "price": 1234
+    }
+   ],
+   "url": "https://example.com/demo-aar",
+   "inStock": true
+  },
+  {
+   "id": "demo-aar-ug-30",
+   "shopId": "demo-aar",
+   "name": "Bugisu natural",
+   "origin": "UG",
+   "region": "Bugisu",
+   "process": "natural",
+   "species": "robusta",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 62
+    },
+    {
+     "kg": 5,
+     "price": 289
+    },
+    {
+     "kg": 10,
+     "price": 547
+    },
+    {
+     "kg": 25,
+     "price": 1275
+    }
+   ],
+   "url": "https://example.com/demo-aar",
+   "inStock": true
+  },
+  {
+   "id": "demo-aar-ug-31",
+   "shopId": "demo-aar",
+   "name": "Bugisu natural øko",
+   "origin": "UG",
+   "region": "Bugisu",
+   "process": "natural",
+   "species": "robusta",
+   "organic": true,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 77
+    },
+    {
+     "kg": 5,
+     "price": 359
+    },
+    {
+     "kg": 10,
+     "price": 679
+    }
+   ],
+   "url": "https://example.com/demo-aar",
+   "inStock": true
+  },
+  {
+   "id": "demo-ham-co-32",
+   "shopId": "demo-ham",
+   "name": "Tolima anaerob",
+   "origin": "CO",
+   "region": "Tolima",
+   "process": "anaerobic",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 14.6
+    },
+    {
+     "kg": 5,
+     "price": 68.1
+    },
+    {
+     "kg": 10,
+     "price": 128.9
+    }
+   ],
+   "url": "https://example.com/demo-ham",
+   "inStock": true
+  },
+  {
+   "id": "demo-ham-et-33",
+   "shopId": "demo-ham",
+   "name": "Guji anaerob",
+   "origin": "ET",
+   "region": "Guji",
+   "process": "anaerobic",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 18
+    },
+    {
+     "kg": 5,
+     "price": 83.7
+    },
+    {
+     "kg": 10,
+     "price": 158.4
+    }
+   ],
+   "url": "https://example.com/demo-ham",
+   "inStock": true
+  },
+  {
+   "id": "demo-ham-ke-34",
+   "shopId": "demo-ham",
+   "name": "Nyeri vasket øko",
+   "origin": "KE",
+   "region": "Nyeri",
+   "process": "washed",
+   "species": "arabica",
+   "organic": true,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 17
+    },
+    {
+     "kg": 5,
+     "price": 79.2
+    },
+    {
+     "kg": 10,
+     "price": 150
+    }
+   ],
+   "url": "https://example.com/demo-ham",
+   "inStock": true
+  },
+  {
+   "id": "demo-ham-gt-35",
+   "shopId": "demo-ham",
+   "name": "Huehuetenango vasket",
+   "origin": "GT",
+   "region": "Huehuetenango",
+   "process": "washed",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 12.5
+    },
+    {
+     "kg": 5,
+     "price": 58.3
+    },
+    {
+     "kg": 10,
+     "price": 110.4
+    },
+    {
+     "kg": 25,
+     "price": 257.2
+    }
+   ],
+   "url": "https://example.com/demo-ham",
+   "inStock": true
+  },
+  {
+   "id": "demo-ham-gt-36",
+   "shopId": "demo-ham",
+   "name": "Antigua vasket",
+   "origin": "GT",
+   "region": "Antigua",
+   "process": "washed",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 12.7
+    },
+    {
+     "kg": 5,
+     "price": 58.9
+    },
+    {
+     "kg": 10,
+     "price": 111.5
+    }
+   ],
+   "url": "https://example.com/demo-ham",
+   "inStock": true
+  },
+  {
+   "id": "demo-ham-hn-37",
+   "shopId": "demo-ham",
+   "name": "Copán vasket",
+   "origin": "HN",
+   "region": "Copán",
+   "process": "washed",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 10.1
+    },
+    {
+     "kg": 5,
+     "price": 47
+    },
+    {
+     "kg": 10,
+     "price": 88.9
+    }
+   ],
+   "url": "https://example.com/demo-ham",
+   "inStock": true
+  },
+  {
+   "id": "demo-ham-hn-38",
+   "shopId": "demo-ham",
+   "name": "Copán vasket",
+   "origin": "HN",
+   "region": "Copán",
+   "process": "washed",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 11.7
+    },
+    {
+     "kg": 5,
+     "price": 54.6
+    },
+    {
+     "kg": 10,
+     "price": 103.3
+    },
+    {
+     "kg": 25,
+     "price": 240.6
+    }
+   ],
+   "url": "https://example.com/demo-ham",
+   "inStock": false
+  },
+  {
+   "id": "demo-ham-cr-39",
+   "shopId": "demo-ham",
+   "name": "West Valley anaerob øko",
+   "origin": "CR",
+   "region": "West Valley",
+   "process": "anaerobic",
+   "species": "arabica",
+   "organic": true,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 19
+    },
+    {
+     "kg": 5,
+     "price": 88.5
+    },
+    {
+     "kg": 10,
+     "price": 167.6
+    }
+   ],
+   "url": "https://example.com/demo-ham",
+   "inStock": true
+  },
+  {
+   "id": "demo-ham-cr-40",
+   "shopId": "demo-ham",
+   "name": "West Valley vasket",
+   "origin": "CR",
+   "region": "West Valley",
+   "process": "washed",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 13.3
+    },
+    {
+     "kg": 5,
+     "price": 61.7
+    },
+    {
+     "kg": 10,
+     "price": 116.8
+    }
+   ],
+   "url": "https://example.com/demo-ham",
+   "inStock": true
+  },
+  {
+   "id": "demo-ham-pe-41",
+   "shopId": "demo-ham",
+   "name": "Cusco vasket",
+   "origin": "PE",
+   "region": "Cusco",
+   "process": "washed",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 12.2
+    },
+    {
+     "kg": 5,
+     "price": 56.5
+    },
+    {
+     "kg": 10,
+     "price": 107
+    },
+    {
+     "kg": 25,
+     "price": 249.2
+    }
+   ],
+   "url": "https://example.com/demo-ham",
+   "inStock": true
+  },
+  {
+   "id": "demo-ham-id-42",
+   "shopId": "demo-ham",
+   "name": "Java vasket",
+   "origin": "ID",
+   "region": "Java",
+   "process": "washed",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 14.6
+    },
+    {
+     "kg": 5,
+     "price": 67.8
+    },
+    {
+     "kg": 10,
+     "price": 128.3
+    },
+    {
+     "kg": 25,
+     "price": 298.8
+    }
+   ],
+   "url": "https://example.com/demo-ham",
+   "inStock": true
+  },
+  {
+   "id": "demo-ham-id-43",
+   "shopId": "demo-ham",
+   "name": "Sumatra Mandheling anaerob",
+   "origin": "ID",
+   "region": "Sumatra Mandheling",
+   "process": "anaerobic",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 19
+    },
+    {
+     "kg": 5,
+     "price": 88.4
+    },
+    {
+     "kg": 10,
+     "price": 167.4
+    }
+   ],
+   "url": "https://example.com/demo-ham",
+   "inStock": true
+  },
+  {
+   "id": "demo-ham-rw-44",
+   "shopId": "demo-ham",
+   "name": "Nyamasheke natural øko",
+   "origin": "RW",
+   "region": "Nyamasheke",
+   "process": "natural",
+   "species": "arabica",
+   "organic": true,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 16
+    },
+    {
+     "kg": 5,
+     "price": 74.5
+    },
+    {
+     "kg": 10,
+     "price": 141.1
+    },
+    {
+     "kg": 25,
+     "price": 328.6
+    }
+   ],
+   "url": "https://example.com/demo-ham",
+   "inStock": false
+  },
+  {
+   "id": "demo-ham-in-45",
+   "shopId": "demo-ham",
+   "name": "Kaapi Royale natural",
+   "origin": "IN",
+   "region": "Kaapi Royale",
+   "process": "natural",
+   "species": "robusta",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 10.1
+    },
+    {
+     "kg": 5,
+     "price": 47.1
+    },
+    {
+     "kg": 10,
+     "price": 89
+    },
+    {
+     "kg": 25,
+     "price": 207.4
+    }
+   ],
+   "url": "https://example.com/demo-ham",
+   "inStock": true
+  },
+  {
+   "id": "demo-ham-vn-46",
+   "shopId": "demo-ham",
+   "name": "Dak Lak vasket øko",
+   "origin": "VN",
+   "region": "Dak Lak",
+   "process": "washed",
+   "species": "robusta",
+   "organic": true,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 7
+    },
+    {
+     "kg": 5,
+     "price": 32.6
+    },
+    {
+     "kg": 10,
+     "price": 61.7
+    }
+   ],
+   "url": "https://example.com/demo-ham",
+   "inStock": true
+  },
+  {
+   "id": "demo-ham-ug-47",
+   "shopId": "demo-ham",
+   "name": "Bugisu natural",
+   "origin": "UG",
+   "region": "Bugisu",
+   "process": "natural",
+   "species": "robusta",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 8.7
+    },
+    {
+     "kg": 5,
+     "price": 40.5
+    },
+    {
+     "kg": 10,
+     "price": 76.6
+    },
+    {
+     "kg": 25,
+     "price": 178.5
+    }
+   ],
+   "url": "https://example.com/demo-ham",
+   "inStock": true
+  },
+  {
+   "id": "demo-ham-ug-48",
+   "shopId": "demo-ham",
+   "name": "Bugisu vasket",
+   "origin": "UG",
+   "region": "Bugisu",
+   "process": "washed",
+   "species": "robusta",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 7.8
+    },
+    {
+     "kg": 5,
+     "price": 36.4
+    },
+    {
+     "kg": 10,
+     "price": 69
+    },
+    {
+     "kg": 25,
+     "price": 160.6
+    }
+   ],
+   "url": "https://example.com/demo-ham",
+   "inStock": true
+  },
+  {
+   "id": "demo-rot-br-49",
+   "shopId": "demo-rot",
+   "name": "Mogiana anaerob",
+   "origin": "BR",
+   "region": "Mogiana",
+   "process": "anaerobic",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 12.2
+    },
+    {
+     "kg": 5,
+     "price": 56.6
+    },
+    {
+     "kg": 10,
+     "price": 107.2
+    },
+    {
+     "kg": 25,
+     "price": 249.7
+    }
+   ],
+   "url": "https://example.com/demo-rot",
+   "inStock": true
+  },
+  {
+   "id": "demo-rot-co-50",
+   "shopId": "demo-rot",
+   "name": "Tolima natural",
+   "origin": "CO",
+   "region": "Tolima",
+   "process": "natural",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 11.5
+    },
+    {
+     "kg": 5,
+     "price": 53.5
+    },
+    {
+     "kg": 10,
+     "price": 101.3
+    },
+    {
+     "kg": 25,
+     "price": 235.9
+    }
+   ],
+   "url": "https://example.com/demo-rot",
+   "inStock": true
+  },
+  {
+   "id": "demo-rot-co-51",
+   "shopId": "demo-rot",
+   "name": "Nariño honey",
+   "origin": "CO",
+   "region": "Nariño",
+   "process": "honey",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 13.1
+    },
+    {
+     "kg": 5,
+     "price": 60.9
+    },
+    {
+     "kg": 10,
+     "price": 115.2
+    },
+    {
+     "kg": 25,
+     "price": 268.3
+    }
+   ],
+   "url": "https://example.com/demo-rot",
+   "inStock": true
+  },
+  {
+   "id": "demo-rot-et-52",
+   "shopId": "demo-rot",
+   "name": "Guji anaerob",
+   "origin": "ET",
+   "region": "Guji",
+   "process": "anaerobic",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 16.7
+    },
+    {
+     "kg": 5,
+     "price": 77.6
+    },
+    {
+     "kg": 10,
+     "price": 146.8
+    }
+   ],
+   "url": "https://example.com/demo-rot",
+   "inStock": true
+  },
+  {
+   "id": "demo-rot-et-53",
+   "shopId": "demo-rot",
+   "name": "Guji vasket øko",
+   "origin": "ET",
+   "region": "Guji",
+   "process": "washed",
+   "species": "arabica",
+   "organic": true,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 13.4
+    },
+    {
+     "kg": 5,
+     "price": 62.2
+    },
+    {
+     "kg": 10,
+     "price": 117.8
+    }
+   ],
+   "url": "https://example.com/demo-rot",
+   "inStock": true
+  },
+  {
+   "id": "demo-rot-ke-54",
+   "shopId": "demo-rot",
+   "name": "Kirinyaga vasket øko",
+   "origin": "KE",
+   "region": "Kirinyaga",
+   "process": "washed",
+   "species": "arabica",
+   "organic": true,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 18.3
+    },
+    {
+     "kg": 5,
+     "price": 85.2
+    },
+    {
+     "kg": 10,
+     "price": 161.2
+    }
+   ],
+   "url": "https://example.com/demo-rot",
+   "inStock": true
+  },
+  {
+   "id": "demo-rot-gt-55",
+   "shopId": "demo-rot",
+   "name": "Antigua vasket",
+   "origin": "GT",
+   "region": "Antigua",
+   "process": "washed",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 13.3
+    },
+    {
+     "kg": 5,
+     "price": 61.6
+    },
+    {
+     "kg": 10,
+     "price": 116.6
+    },
+    {
+     "kg": 25,
+     "price": 271.7
+    }
+   ],
+   "url": "https://example.com/demo-rot",
+   "inStock": true
+  },
+  {
+   "id": "demo-rot-hn-56",
+   "shopId": "demo-rot",
+   "name": "Copán honey",
+   "origin": "HN",
+   "region": "Copán",
+   "process": "honey",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 11.3
+    },
+    {
+     "kg": 5,
+     "price": 52.8
+    },
+    {
+     "kg": 10,
+     "price": 99.8
+    },
+    {
+     "kg": 25,
+     "price": 232.6
+    }
+   ],
+   "url": "https://example.com/demo-rot",
+   "inStock": false
+  },
+  {
+   "id": "demo-rot-cr-57",
+   "shopId": "demo-rot",
+   "name": "Tarrazú natural",
+   "origin": "CR",
+   "region": "Tarrazú",
+   "process": "natural",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 15.3
+    },
+    {
+     "kg": 5,
+     "price": 71.1
+    },
+    {
+     "kg": 10,
+     "price": 134.6
+    },
+    {
+     "kg": 25,
+     "price": 313.6
+    }
+   ],
+   "url": "https://example.com/demo-rot",
+   "inStock": true
+  },
+  {
+   "id": "demo-rot-pe-58",
+   "shopId": "demo-rot",
+   "name": "Cusco anaerob",
+   "origin": "PE",
+   "region": "Cusco",
+   "process": "anaerobic",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 14.1
+    },
+    {
+     "kg": 5,
+     "price": 65.7
+    },
+    {
+     "kg": 10,
+     "price": 124.3
+    }
+   ],
+   "url": "https://example.com/demo-rot",
+   "inStock": true
+  },
+  {
+   "id": "demo-rot-pe-59",
+   "shopId": "demo-rot",
+   "name": "Cajamarca vasket",
+   "origin": "PE",
+   "region": "Cajamarca",
+   "process": "washed",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 11.9
+    },
+    {
+     "kg": 5,
+     "price": 55.3
+    },
+    {
+     "kg": 10,
+     "price": 104.6
+    }
+   ],
+   "url": "https://example.com/demo-rot",
+   "inStock": true
+  },
+  {
+   "id": "demo-rot-id-60",
+   "shopId": "demo-rot",
+   "name": "Java vasket",
+   "origin": "ID",
+   "region": "Java",
+   "process": "washed",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 12.5
+    },
+    {
+     "kg": 5,
+     "price": 58.3
+    },
+    {
+     "kg": 10,
+     "price": 110.3
+    },
+    {
+     "kg": 25,
+     "price": 256.9
+    }
+   ],
+   "url": "https://example.com/demo-rot",
+   "inStock": false
+  },
+  {
+   "id": "demo-rot-id-61",
+   "shopId": "demo-rot",
+   "name": "Sumatra Mandheling natural",
+   "origin": "ID",
+   "region": "Sumatra Mandheling",
+   "process": "natural",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 12
+    },
+    {
+     "kg": 5,
+     "price": 55.6
+    },
+    {
+     "kg": 10,
+     "price": 105.2
+    }
+   ],
+   "url": "https://example.com/demo-rot",
+   "inStock": false
+  },
+  {
+   "id": "demo-rot-rw-62",
+   "shopId": "demo-rot",
+   "name": "Nyamasheke anaerob",
+   "origin": "RW",
+   "region": "Nyamasheke",
+   "process": "anaerobic",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 18.3
+    },
+    {
+     "kg": 5,
+     "price": 84.9
+    },
+    {
+     "kg": 10,
+     "price": 160.7
+    },
+    {
+     "kg": 25,
+     "price": 374.3
+    }
+   ],
+   "url": "https://example.com/demo-rot",
+   "inStock": true
+  },
+  {
+   "id": "demo-rot-in-63",
+   "shopId": "demo-rot",
+   "name": "Cherry AA vasket øko",
+   "origin": "IN",
+   "region": "Cherry AA",
+   "process": "washed",
+   "species": "robusta",
+   "organic": true,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 9.8
+    },
+    {
+     "kg": 5,
+     "price": 45.6
+    },
+    {
+     "kg": 10,
+     "price": 86.3
+    }
+   ],
+   "url": "https://example.com/demo-rot",
+   "inStock": true
+  },
+  {
+   "id": "demo-rot-vn-64",
+   "shopId": "demo-rot",
+   "name": "Dak Lak vasket",
+   "origin": "VN",
+   "region": "Dak Lak",
+   "process": "washed",
+   "species": "robusta",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 7
+    },
+    {
+     "kg": 5,
+     "price": 32.5
+    },
+    {
+     "kg": 10,
+     "price": 61.4
+    }
+   ],
+   "url": "https://example.com/demo-rot",
+   "inStock": true
+  },
+  {
+   "id": "demo-rot-vn-65",
+   "shopId": "demo-rot",
+   "name": "Dak Lak natural",
+   "origin": "VN",
+   "region": "Dak Lak",
+   "process": "natural",
+   "species": "robusta",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 7.4
+    },
+    {
+     "kg": 5,
+     "price": 34.3
+    },
+    {
+     "kg": 10,
+     "price": 64.8
+    },
+    {
+     "kg": 25,
+     "price": 151.1
+    }
+   ],
+   "url": "https://example.com/demo-rot",
+   "inStock": true
+  },
+  {
+   "id": "demo-rot-ug-66",
+   "shopId": "demo-rot",
+   "name": "Bugisu vasket øko",
+   "origin": "UG",
+   "region": "Bugisu",
+   "process": "washed",
+   "species": "robusta",
+   "organic": true,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 8.1
+    },
+    {
+     "kg": 5,
+     "price": 37.8
+    },
+    {
+     "kg": 10,
+     "price": 71.5
+    },
+    {
+     "kg": 25,
+     "price": 166.5
+    }
+   ],
+   "url": "https://example.com/demo-rot",
+   "inStock": true
+  },
+  {
+   "id": "demo-rot-ug-67",
+   "shopId": "demo-rot",
+   "name": "Bugisu vasket",
+   "origin": "UG",
+   "region": "Bugisu",
+   "process": "washed",
+   "species": "robusta",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 7.3
+    },
+    {
+     "kg": 5,
+     "price": 34.1
+    },
+    {
+     "kg": 10,
+     "price": 64.5
+    }
+   ],
+   "url": "https://example.com/demo-rot",
+   "inStock": true
+  },
+  {
+   "id": "demo-mal-br-68",
+   "shopId": "demo-mal",
+   "name": "Cerrado natural øko",
+   "origin": "BR",
+   "region": "Cerrado",
+   "process": "natural",
+   "species": "arabica",
+   "organic": true,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 136
+    },
+    {
+     "kg": 5,
+     "price": 633
+    },
+    {
+     "kg": 10,
+     "price": 1198
+    }
+   ],
+   "url": "https://example.com/demo-mal",
+   "inStock": true
+  },
+  {
+   "id": "demo-mal-br-69",
+   "shopId": "demo-mal",
+   "name": "Sul de Minas honey",
+   "origin": "BR",
+   "region": "Sul de Minas",
+   "process": "honey",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 129
+    },
+    {
+     "kg": 5,
+     "price": 599
+    },
+    {
+     "kg": 10,
+     "price": 1134
+    }
+   ],
+   "url": "https://example.com/demo-mal",
+   "inStock": true
+  },
+  {
+   "id": "demo-mal-co-70",
+   "shopId": "demo-mal",
+   "name": "Tolima vasket",
+   "origin": "CO",
+   "region": "Tolima",
+   "process": "washed",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 129
+    },
+    {
+     "kg": 5,
+     "price": 599
+    },
+    {
+     "kg": 10,
+     "price": 1134
+    }
+   ],
+   "url": "https://example.com/demo-mal",
+   "inStock": true
+  },
+  {
+   "id": "demo-mal-et-71",
+   "shopId": "demo-mal",
+   "name": "Yirgacheffe honey",
+   "origin": "ET",
+   "region": "Yirgacheffe",
+   "process": "honey",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 191
+    },
+    {
+     "kg": 5,
+     "price": 890
+    },
+    {
+     "kg": 10,
+     "price": 1685
+    },
+    {
+     "kg": 25,
+     "price": 3925
+    }
+   ],
+   "url": "https://example.com/demo-mal",
+   "inStock": true
+  },
+  {
+   "id": "demo-mal-et-72",
+   "shopId": "demo-mal",
+   "name": "Guji vasket øko",
+   "origin": "ET",
+   "region": "Guji",
+   "process": "washed",
+   "species": "arabica",
+   "organic": true,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 175
+    },
+    {
+     "kg": 5,
+     "price": 812
+    },
+    {
+     "kg": 10,
+     "price": 1537
+    },
+    {
+     "kg": 25,
+     "price": 3580
+    }
+   ],
+   "url": "https://example.com/demo-mal",
+   "inStock": true
+  },
+  {
+   "id": "demo-mal-ke-73",
+   "shopId": "demo-mal",
+   "name": "Kirinyaga vasket",
+   "origin": "KE",
+   "region": "Kirinyaga",
+   "process": "washed",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 220
+    },
+    {
+     "kg": 5,
+     "price": 1025
+    },
+    {
+     "kg": 10,
+     "price": 1939
+    },
+    {
+     "kg": 25,
+     "price": 4517
+    }
+   ],
+   "url": "https://example.com/demo-mal",
+   "inStock": true
+  },
+  {
+   "id": "demo-mal-ke-74",
+   "shopId": "demo-mal",
+   "name": "Kirinyaga natural",
+   "origin": "KE",
+   "region": "Kirinyaga",
+   "process": "natural",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 226
+    },
+    {
+     "kg": 5,
+     "price": 1050
+    },
+    {
+     "kg": 10,
+     "price": 1988
+    },
+    {
+     "kg": 25,
+     "price": 4630
+    }
+   ],
+   "url": "https://example.com/demo-mal",
+   "inStock": true
+  },
+  {
+   "id": "demo-mal-hn-75",
+   "shopId": "demo-mal",
+   "name": "Copán anaerob øko",
+   "origin": "HN",
+   "region": "Copán",
+   "process": "anaerobic",
+   "species": "arabica",
+   "organic": true,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 196
+    },
+    {
+     "kg": 5,
+     "price": 910
+    },
+    {
+     "kg": 10,
+     "price": 1722
+    },
+    {
+     "kg": 25,
+     "price": 4011
+    }
+   ],
+   "url": "https://example.com/demo-mal",
+   "inStock": true
+  },
+  {
+   "id": "demo-mal-hn-76",
+   "shopId": "demo-mal",
+   "name": "Copán anaerob",
+   "origin": "HN",
+   "region": "Copán",
+   "process": "anaerobic",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 171
+    },
+    {
+     "kg": 5,
+     "price": 797
+    },
+    {
+     "kg": 10,
+     "price": 1508
+    }
+   ],
+   "url": "https://example.com/demo-mal",
+   "inStock": true
+  },
+  {
+   "id": "demo-mal-cr-77",
+   "shopId": "demo-mal",
+   "name": "West Valley honey",
+   "origin": "CR",
+   "region": "West Valley",
+   "process": "honey",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 198
+    },
+    {
+     "kg": 5,
+     "price": 922
+    },
+    {
+     "kg": 10,
+     "price": 1745
+    }
+   ],
+   "url": "https://example.com/demo-mal",
+   "inStock": true
+  },
+  {
+   "id": "demo-mal-pe-78",
+   "shopId": "demo-mal",
+   "name": "Cajamarca honey",
+   "origin": "PE",
+   "region": "Cajamarca",
+   "process": "honey",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 165
+    },
+    {
+     "kg": 5,
+     "price": 767
+    },
+    {
+     "kg": 10,
+     "price": 1451
+    },
+    {
+     "kg": 25,
+     "price": 3381
+    }
+   ],
+   "url": "https://example.com/demo-mal",
+   "inStock": true
+  },
+  {
+   "id": "demo-mal-pe-79",
+   "shopId": "demo-mal",
+   "name": "Cusco natural",
+   "origin": "PE",
+   "region": "Cusco",
+   "process": "natural",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 150
+    },
+    {
+     "kg": 5,
+     "price": 699
+    },
+    {
+     "kg": 10,
+     "price": 1323
+    },
+    {
+     "kg": 25,
+     "price": 3082
+    }
+   ],
+   "url": "https://example.com/demo-mal",
+   "inStock": true
+  },
+  {
+   "id": "demo-mal-rw-80",
+   "shopId": "demo-mal",
+   "name": "Nyamasheke natural",
+   "origin": "RW",
+   "region": "Nyamasheke",
+   "process": "natural",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 175
+    },
+    {
+     "kg": 5,
+     "price": 813
+    },
+    {
+     "kg": 10,
+     "price": 1538
+    },
+    {
+     "kg": 25,
+     "price": 3583
+    }
+   ],
+   "url": "https://example.com/demo-mal",
+   "inStock": true
+  },
+  {
+   "id": "demo-mal-in-81",
+   "shopId": "demo-mal",
+   "name": "Kaapi Royale natural",
+   "origin": "IN",
+   "region": "Kaapi Royale",
+   "process": "natural",
+   "species": "robusta",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 116
+    },
+    {
+     "kg": 5,
+     "price": 540
+    },
+    {
+     "kg": 10,
+     "price": 1021
+    },
+    {
+     "kg": 25,
+     "price": 2379
+    }
+   ],
+   "url": "https://example.com/demo-mal",
+   "inStock": true
+  },
+  {
+   "id": "demo-mal-in-82",
+   "shopId": "demo-mal",
+   "name": "Cherry AA natural",
+   "origin": "IN",
+   "region": "Cherry AA",
+   "process": "natural",
+   "species": "robusta",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 103
+    },
+    {
+     "kg": 5,
+     "price": 481
+    },
+    {
+     "kg": 10,
+     "price": 910
+    },
+    {
+     "kg": 25,
+     "price": 2119
+    }
+   ],
+   "url": "https://example.com/demo-mal",
+   "inStock": true
+  },
+  {
+   "id": "demo-mal-vn-83",
+   "shopId": "demo-mal",
+   "name": "Dak Lak vasket",
+   "origin": "VN",
+   "region": "Dak Lak",
+   "process": "washed",
+   "species": "robusta",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 83
+    },
+    {
+     "kg": 5,
+     "price": 386
+    },
+    {
+     "kg": 10,
+     "price": 730
+    },
+    {
+     "kg": 25,
+     "price": 1700
+    }
+   ],
+   "url": "https://example.com/demo-mal",
+   "inStock": true
+  },
+  {
+   "id": "demo-mal-vn-84",
+   "shopId": "demo-mal",
+   "name": "Dak Lak natural",
+   "origin": "VN",
+   "region": "Dak Lak",
+   "process": "natural",
+   "species": "robusta",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 90
+    },
+    {
+     "kg": 5,
+     "price": 421
+    },
+    {
+     "kg": 10,
+     "price": 796
+    }
+   ],
+   "url": "https://example.com/demo-mal",
+   "inStock": true
+  },
+  {
+   "id": "demo-mal-ug-85",
+   "shopId": "demo-mal",
+   "name": "Bugisu natural",
+   "origin": "UG",
+   "region": "Bugisu",
+   "process": "natural",
+   "species": "robusta",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 98
+    },
+    {
+     "kg": 5,
+     "price": 458
+    },
+    {
+     "kg": 10,
+     "price": 867
+    },
+    {
+     "kg": 25,
+     "price": 2019
+    }
+   ],
+   "url": "https://example.com/demo-mal",
+   "inStock": true
+  },
+  {
+   "id": "demo-lon-br-86",
+   "shopId": "demo-lon",
+   "name": "Cerrado natural",
+   "origin": "BR",
+   "region": "Cerrado",
+   "process": "natural",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 7.9
+    },
+    {
+     "kg": 5,
+     "price": 36.9
+    },
+    {
+     "kg": 10,
+     "price": 69.8
+    }
+   ],
+   "url": "https://example.com/demo-lon",
+   "inStock": true
+  },
+  {
+   "id": "demo-lon-co-87",
+   "shopId": "demo-lon",
+   "name": "Nariño vasket",
+   "origin": "CO",
+   "region": "Nariño",
+   "process": "washed",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 9.1
+    },
+    {
+     "kg": 5,
+     "price": 42.4
+    },
+    {
+     "kg": 10,
+     "price": 80.2
+    },
+    {
+     "kg": 25,
+     "price": 186.9
+    }
+   ],
+   "url": "https://example.com/demo-lon",
+   "inStock": true
+  },
+  {
+   "id": "demo-lon-et-88",
+   "shopId": "demo-lon",
+   "name": "Yirgacheffe anaerob",
+   "origin": "ET",
+   "region": "Yirgacheffe",
+   "process": "anaerobic",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 14.4
+    },
+    {
+     "kg": 5,
+     "price": 67.1
+    },
+    {
+     "kg": 10,
+     "price": 126.9
+    },
+    {
+     "kg": 25,
+     "price": 295.7
+    }
+   ],
+   "url": "https://example.com/demo-lon",
+   "inStock": true
+  },
+  {
+   "id": "demo-lon-ke-89",
+   "shopId": "demo-lon",
+   "name": "Kirinyaga natural",
+   "origin": "KE",
+   "region": "Kirinyaga",
+   "process": "natural",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 12.8
+    },
+    {
+     "kg": 5,
+     "price": 59.6
+    },
+    {
+     "kg": 10,
+     "price": 112.8
+    }
+   ],
+   "url": "https://example.com/demo-lon",
+   "inStock": false
+  },
+  {
+   "id": "demo-lon-gt-90",
+   "shopId": "demo-lon",
+   "name": "Huehuetenango natural",
+   "origin": "GT",
+   "region": "Huehuetenango",
+   "process": "natural",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 10.1
+    },
+    {
+     "kg": 5,
+     "price": 46.9
+    },
+    {
+     "kg": 10,
+     "price": 88.8
+    },
+    {
+     "kg": 25,
+     "price": 206.9
+    }
+   ],
+   "url": "https://example.com/demo-lon",
+   "inStock": true
+  },
+  {
+   "id": "demo-lon-gt-91",
+   "shopId": "demo-lon",
+   "name": "Huehuetenango vasket",
+   "origin": "GT",
+   "region": "Huehuetenango",
+   "process": "washed",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 10.1
+    },
+    {
+     "kg": 5,
+     "price": 46.9
+    },
+    {
+     "kg": 10,
+     "price": 88.7
+    }
+   ],
+   "url": "https://example.com/demo-lon",
+   "inStock": true
+  },
+  {
+   "id": "demo-lon-cr-92",
+   "shopId": "demo-lon",
+   "name": "Tarrazú anaerob",
+   "origin": "CR",
+   "region": "Tarrazú",
+   "process": "anaerobic",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 16.1
+    },
+    {
+     "kg": 5,
+     "price": 75
+    },
+    {
+     "kg": 10,
+     "price": 142
+    }
+   ],
+   "url": "https://example.com/demo-lon",
+   "inStock": true
+  },
+  {
+   "id": "demo-lon-cr-93",
+   "shopId": "demo-lon",
+   "name": "Tarrazú natural",
+   "origin": "CR",
+   "region": "Tarrazú",
+   "process": "natural",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 11.3
+    },
+    {
+     "kg": 5,
+     "price": 52.7
+    },
+    {
+     "kg": 10,
+     "price": 99.7
+    }
+   ],
+   "url": "https://example.com/demo-lon",
+   "inStock": true
+  },
+  {
+   "id": "demo-lon-pe-94",
+   "shopId": "demo-lon",
+   "name": "Cajamarca vasket",
+   "origin": "PE",
+   "region": "Cajamarca",
+   "process": "washed",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 9.6
+    },
+    {
+     "kg": 5,
+     "price": 44.8
+    },
+    {
+     "kg": 10,
+     "price": 84.9
+    },
+    {
+     "kg": 25,
+     "price": 197.7
+    }
+   ],
+   "url": "https://example.com/demo-lon",
+   "inStock": true
+  },
+  {
+   "id": "demo-lon-rw-95",
+   "shopId": "demo-lon",
+   "name": "Nyamasheke honey",
+   "origin": "RW",
+   "region": "Nyamasheke",
+   "process": "honey",
+   "species": "arabica",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 12.1
+    },
+    {
+     "kg": 5,
+     "price": 56.2
+    },
+    {
+     "kg": 10,
+     "price": 106.4
+    }
+   ],
+   "url": "https://example.com/demo-lon",
+   "inStock": true
+  },
+  {
+   "id": "demo-lon-rw-96",
+   "shopId": "demo-lon",
+   "name": "Nyamasheke honey øko",
+   "origin": "RW",
+   "region": "Nyamasheke",
+   "process": "honey",
+   "species": "arabica",
+   "organic": true,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 12.3
+    },
+    {
+     "kg": 5,
+     "price": 57.4
+    },
+    {
+     "kg": 10,
+     "price": 108.6
+    },
+    {
+     "kg": 25,
+     "price": 253
+    }
+   ],
+   "url": "https://example.com/demo-lon",
+   "inStock": true
+  },
+  {
+   "id": "demo-lon-vn-97",
+   "shopId": "demo-lon",
+   "name": "Dak Lak natural",
+   "origin": "VN",
+   "region": "Dak Lak",
+   "process": "natural",
+   "species": "robusta",
+   "organic": false,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 5.9
+    },
+    {
+     "kg": 5,
+     "price": 27.6
+    },
+    {
+     "kg": 10,
+     "price": 52.3
+    },
+    {
+     "kg": 25,
+     "price": 121.7
+    }
+   ],
+   "url": "https://example.com/demo-lon",
+   "inStock": true
+  },
+  {
+   "id": "demo-lon-ug-98",
+   "shopId": "demo-lon",
+   "name": "Bugisu vasket øko",
+   "origin": "UG",
+   "region": "Bugisu",
+   "process": "washed",
+   "species": "robusta",
+   "organic": true,
+   "packs": [
+    {
+     "kg": 1,
+     "price": 7.1
+    },
+    {
+     "kg": 5,
+     "price": 33.2
+    },
+    {
+     "kg": 10,
+     "price": 62.8
+    }
+   ],
+   "url": "https://example.com/demo-lon",
+   "inStock": true
+  }
+ ]
+}

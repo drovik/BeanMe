@@ -14,6 +14,7 @@
 // }
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import {
+  accumoloListing, jsonLdProductToOffer, magentoGraphqlToOffers,
   cremashopCardsToOffers, detectOrigin, detectProcess, parseKg, isotopeListToOffers, magentoListToOffers, mergeSizes, shopifyProductToOffer,
   shopware5ListToOffers, shopwareListing, shopwareProductPage, woocommerceProductToOffer,
 } from './lib/parse.mjs';
@@ -173,7 +174,34 @@ async function fetchShopware(shop) {
   return offers;
 }
 
+// A category page linking to product pages that carry schema.org product data.
+async function fetchAccumolo(shop) {
+  const offers = new Map();
+  for (const path of shop.paths) {
+    for (const url of accumoloListing(await getText(new URL(path, shop.url)), shop.url)) {
+      const offer = jsonLdProductToOffer(await getText(url), shop, url);
+      if (offer) offers.set(offer.id, offer);
+    }
+  }
+  return [...offers.values()];
+}
+
+// Magento shops whose storefront is a JavaScript app: read the same public GraphQL endpoint the storefront uses.
+async function fetchMagentoGraphql(shop) {
+  const query = `{ products(filter:{category_id:{eq:"${shop.category}"}}, pageSize:200) { items { name url_key url_suffix stock_status price_range { minimum_price { final_price { value } } } } } }`;
+  await pause(300);
+  const res = await fetch(new URL('/graphql', shop.url), {
+    method: 'POST',
+    headers: { ...headers, 'content-type': 'application/json' },
+    body: JSON.stringify({ query }),
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status} for GraphQL`);
+  return magentoGraphqlToOffers((await res.json()).data?.products?.items ?? [], shop);
+}
+
 const platforms = {
+  accumolo: fetchAccumolo,
+  'magento-graphql': fetchMagentoGraphql,
   shopify: fetchShopify,
   woocommerce: fetchWooCommerce,
   shopware: fetchShopware,
@@ -233,7 +261,8 @@ for (const offer of offers) {
   const perKg = Math.round(Math.min(...offer.packs.map((p) => p.price / p.kg)) * 100) / 100;
   const points = (history.prices[offer.id] ??= []);
   const last = points[points.length - 1];
-  if (last && last[1] === perKg) continue;
+  // Shops that convert from another currency move by a fraction of a percent every day: not a price change.
+  if (last && Math.abs(perKg / last[1] - 1) < 0.01) continue;
   if (last && last[0] === data.updated) last[1] = perKg; // several runs on one day: keep the latest
   else points.push([data.updated, perKg]);
   if (last) changed++;

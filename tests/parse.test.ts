@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  cremashopCardsToOffers, detectOrigin, detectProcess, isotopeListToOffers, magentoListToOffers, mergeSizes, parseKg, shopifyProductToOffer,
+  accumoloListing, cremashopCardsToOffers, detectOrigin, jsonLdProductToOffer, magentoGraphqlToOffers, detectProcess, isotopeListToOffers, magentoListToOffers, mergeSizes, parseKg, shopifyProductToOffer,
   shopware5ListToOffers, shopwareListing, shopwareProductPage, woocommerceProductToOffer,
 } from '../scripts/lib/parse.mjs';
 
@@ -164,5 +164,29 @@ describe('parse helpers', () => {
     expect(isotopeListToOffers(html, { id: 's', url: 'https://s.example/' })).toEqual([
       expect.objectContaining({ id: 's-yemen-mocca', origin: 'YE', process: 'natural', packs: [{ kg: 1, price: 29 }], url: 'https://s.example/rohkaffee/yemen-mocca.html', inStock: true }),
     ]);
+  });
+
+  it('reads sizes and quantity discounts from schema.org product data', () => {
+    const offer = (min: number, price: number) => ({ availability: 'https://schema.org/InStock', eligibleQuantity: { minValue: min }, price });
+    const data = {
+      '@type': 'ProductGroup',
+      hasVariant: [{ name: 'Rwanda - Women\'s Coffee – rå bønner - 1000g, Rå bønner', offers: { offers: [offer(1, 151), offer(2, 143), offer(5, 136)] } }],
+    };
+    const html = `<a class="item item-card x"><a href="/raa/rwanda/">x</a><script type="application/ld+json">${JSON.stringify(data)}</script>`;
+    expect(accumoloListing('<div class="item item-card x"><div><a href="/raa/rwanda/" class="r">', 'https://s.example')).toEqual(['https://s.example/raa/rwanda/']);
+    expect(jsonLdProductToOffer(html, { id: 's' }, 'https://s.example/raa/rwanda/?options=1')).toMatchObject({
+      id: 's-rwanda', name: "Rwanda - Women's Coffee", origin: 'RW', inStock: true, url: 'https://s.example/raa/rwanda/',
+      packs: [{ kg: 1, price: 151 }, { kg: 2, price: 286 }, { kg: 5, price: 680 }],
+    });
+  });
+
+  it('merges Magento GraphQL products that are sizes of the same coffee', () => {
+    const item = (name: string, value: number, stock = 'IN_STOCK') => ({ name, url_key: name.length.toString(), stock_status: stock, price_range: { minimum_price: { final_price: { value } } } });
+    const offers = magentoGraphqlToOffers(
+      [item('Etiopien, Sidamo Økologisk, Grønne Bønner 10 kg', 1215.000001), item('Etiopien Sidamo Økologisk, Grønne Bønner 1000 g', 135.000001), item('Super Crema, Grønne Bønner 1000 g', 120)],
+      { id: 's', url: 'https://s.example' },
+    );
+    expect(offers).toHaveLength(1);
+    expect(offers[0]).toMatchObject({ name: 'Etiopien Sidamo Økologisk', origin: 'ET', organic: true, packs: [{ kg: 1, price: 135 }, { kg: 10, price: 1215 }] });
   });
 });

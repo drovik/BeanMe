@@ -266,6 +266,85 @@
       ]
     },
     {
+      "id": "hedekaffe",
+      "name": "Hedekaffe",
+      "country": "DK",
+      "currency": "DKK",
+      "inEU": true,
+      "url": "https://www.hedekaffe.dk",
+      "platform": "accumolo",
+      "paths": [
+        "/raa-boenner/"
+      ],
+      "shipping": [
+        {
+          "to": [
+            "DK"
+          ],
+          "tiers": [
+            {
+              "maxKg": 20,
+              "price": 49
+            }
+          ],
+          "freeOver": 500,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "id": "kaffebiksen",
+      "name": "Kaffebiksen",
+      "country": "DK",
+      "currency": "DKK",
+      "inEU": true,
+      "url": "https://www.kaffebiksen.dk",
+      "platform": "shopify",
+      "collection": "gronnebonner",
+      "market": "DK",
+      "shipping": [
+        {
+          "to": [
+            "DK"
+          ],
+          "tiers": [
+            {
+              "maxKg": 10,
+              "price": 49
+            },
+            {
+              "maxKg": 50,
+              "price": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "berrybean",
+      "name": "Berry & Bean",
+      "country": "DK",
+      "currency": "DKK",
+      "inEU": true,
+      "url": "https://www.berrybean.dk",
+      "platform": "magento-graphql",
+      "category": "6091",
+      "shipping": [
+        {
+          "to": [
+            "DK"
+          ],
+          "tiers": [
+            {
+              "maxKg": 20,
+              "price": 39
+            }
+          ],
+          "freeOver": 500
+        }
+      ]
+    },
+    {
       "id": "88graines",
       "name": "88 Graines",
       "country": "PL",

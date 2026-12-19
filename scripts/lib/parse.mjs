@@ -15,7 +15,7 @@ const ORIGINS = {
   VN: ['vietnam'],
   UG: ['uganda', 'oeganda'],
   SV: ['el salvador'],
-  NI: ['nicaragua'],
+  NI: ['nicaragua', 'nicarragua'],
   MX: ['mexic', 'mexik'],
   TZ: ['tanzania', 'tansania'],
   BI: ['burundi'],
@@ -336,4 +336,96 @@ export function isotopeListToOffers(html, shop) {
     });
   }
   return offers;
+}
+
+/** Links to product pages on an Accumolo (fotoagent.dk) category page. */
+export function accumoloListing(html, baseUrl) {
+  const urls = new Set();
+  for (const m of html.matchAll(/class="item item-card[\s\S]{0,400}?<a href="([^"]+)"/g)) urls.add(new URL(m[1], baseUrl).href);
+  return [...urls];
+}
+
+/**
+ * A product page with schema.org JSON-LD (`ProductGroup` with one variant per bag size) -> offer, or null.
+ * Quantity discounts ("price each when buying 2") become packs of that many bags.
+ */
+export function jsonLdProductToOffer(html, shop, url) {
+  for (const m of html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
+    let group;
+    try {
+      group = JSON.parse(m[1]);
+    } catch {
+      continue;
+    }
+    if (group?.['@type'] !== 'ProductGroup' || !group.hasVariant?.length) continue;
+    const buyable = [];
+    const soldOut = [];
+    let name = '';
+    for (const v of group.hasVariant) {
+      const size = /^(.*?)\s+-\s+([^-]*)$/.exec(v.name ?? '');
+      const kg = parseKg(size ? size[2] : v.name);
+      if (!kg) continue;
+      name ||= (size ? size[1] : v.name).replace(/\s*[–-]\s*rå bønner\s*$/i, '').trim();
+      const tiers = v.offers?.offers ?? (v.offers ? [v.offers] : []);
+      for (const o of tiers) {
+        const available = /InStock|LimitedAvailability/.test(o.availability ?? '');
+        const qty = o.eligibleQuantity?.minValue ?? 1;
+        if (!(o.price > 0)) continue;
+        (available ? buyable : soldOut).push({ kg: Math.round(qty * kg * 1000) / 1000, price: Math.round(qty * o.price * 100) / 100 });
+      }
+    }
+    // Sold-out sizes only count when no size of this coffee is in stock.
+    const inStock = buyable.length > 0;
+    const packs = inStock ? buyable : soldOut;
+    const origin = detectOrigin(name);
+    if (!origin || !packs.length || (shop.exclude && new RegExp(shop.exclude, 'i').test(name))) return null;
+    const unique = [...new Map(packs.sort((a, b) => a.kg - b.kg || a.price - b.price).map((p) => [p.kg, p])).values()].reverse();
+    return {
+      id: `${shop.id}-${url.split('?')[0].split('/').filter(Boolean).pop()}`,
+      shopId: shop.id,
+      name,
+      origin,
+      process: detectProcess(name),
+      species: has(name, ['robusta']) ? 'robusta' : 'arabica',
+      organic: has(name, ['organic', 'økolog', 'øko']) || /økologisk/i.test(url.replace(/oe/g, 'ø')),
+      packs: unique.reverse(),
+      url: url.split('?')[0],
+      inStock,
+    };
+  }
+  return null;
+}
+
+/** Products from a Magento GraphQL `products` query, one product per bag size -> one offer per coffee. */
+export function magentoGraphqlToOffers(items, shop) {
+  const merged = new Map();
+  for (const p of items) {
+    const kg = parseKg(p.name);
+    const price = Math.round((p.price_range?.minimum_price?.final_price?.value ?? 0) * 100) / 100;
+    const name = p.name
+      .replace(/[\s,-]*\d+(?:[.,]\d+)?\s*(?:kg|g)\s*$/i, '')
+      .replace(/[\s,-]*grønne bønner\s*$/i, '')
+      .trim();
+    const origin = detectOrigin(name);
+    if (!kg || !(price > 0) || !origin || (shop.exclude && new RegExp(shop.exclude, 'i').test(name))) continue;
+    const inStock = p.stock_status === 'IN_STOCK';
+    const key = name.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+    const prev = merged.get(key);
+    const offer = {
+      id: `${shop.id}-${key}`,
+      shopId: shop.id,
+      name: name.replace(/,/g, ''),
+      origin,
+      process: detectProcess(name),
+      species: has(name, ['robusta']) ? 'robusta' : 'arabica',
+      organic: has(name, ['organic', 'økolog', 'øko']),
+      packs: [{ kg, price }],
+      url: new URL(`/${p.url_key}${p.url_suffix ?? ''}`, shop.url).href,
+      inStock,
+    };
+    if (!prev || (inStock && !prev.inStock)) merged.set(key, prev && prev.inStock === inStock ? prev : offer);
+    else if (inStock === prev.inStock) prev.packs.push(...offer.packs);
+  }
+  for (const o of merged.values()) o.packs.sort((a, b) => a.kg - b.kg);
+  return [...merged.values()];
 }

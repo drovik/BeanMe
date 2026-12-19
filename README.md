@@ -20,7 +20,7 @@ npm run build      # produktion i dist/
 ## Prisdata
 
 Appen læser `public/data/offers.json`, som skrives af `npm run data:update` ud fra butikkerne i
-`scripts/shops.config.json`. Lige nu hentes 19 butikker i Danmark, resten af EU, USA og Canada; status og flere kandidater står i
+`scripts/shops.config.json`. Lige nu hentes 22 butikker i Danmark, resten af EU, USA og Canada; status og flere kandidater står i
 [docs/butikker.md](docs/butikker.md).
 
 Understøttede butikstyper:
@@ -30,6 +30,8 @@ Understøttede butikstyper:
 - `woocommerce` – læser WooCommerce-butikkers offentlige produkt-feed for én kategori, også varer med flere størrelser.
 - `shopware` – læser en Shopware-kategoriside og slår hver posestørrelse (eller mængderabat) op på produktsiden.
 - `magento`, `cremashop`, `shopware5`, `isotope` – læser produktkortene på en kategoriside.
+- `accumolo` – læser en kategoriside og produktsidernes schema.org-data (størrelser og mængderabat).
+- `magento-graphql` – læser Magento-butikkers offentlige GraphQL-adgang for én kategori.
 
 `npm run data:update -- <butik-id> …` henter kun de nævnte butikker og beholder resten.
 

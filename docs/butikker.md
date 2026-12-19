@@ -11,6 +11,9 @@
 | [Strandvejsristeriet](https://www.strandvejsristeriet.dk/vare-kategori/gronne-kaffebonner/) | Fragtfrit over 395 kr. Prisen under grænsen oplyses først ved kassen; sat til anslået 49 kr. Butikkens sider afviser automatiske besøg, så kun deres produkt-feed læses. |
 | [Emofabrik](https://emofabrik.dk/produkter/kaffe/raa-boenner/) | Fragtfrit fra 600 kr. Prisen under grænsen oplyses først ved kassen; sat til anslået 49 kr. |
 
+| [Hedekaffe](https://www.hedekaffe.dk/raa-boenner/) | 1 kg-poser med mængderabat ved 2 og 5 stk. (vises som "poser" på 2 og 5 kg). Fri fragt over 500 kr.; prisen under grænsen står ikke på siden og er anslået til 49 kr. |
+| [Kaffebiksen](https://www.kaffebiksen.dk/collections/gronnebonner) | 1 kg-poser. Fragt til pakkeshop målt i deres kurv 19.12.2026: 49 kr. op til 10 kg, 100 kr. for 11–50 kg; ingen fragtfri grænse. |
+| [Berry & Bean](https://www.berrybean.dk) | 1 kg og enkelte 10 kg. GLS Pakkeshop 39 kr., gratis over 500 kr. (deres handelsbetingelser 19.12.2026); maks. 20 kg pr. pakke. Sender til udlandet efter aftale pr. mail – ikke lagt ind. |
 | [88 Graines](https://88graines.com) | Sender fra Polen med DPD. Fragt til DK: 13 € (op til 3 kg), 15 € (10 kg), 19 € (20 kg), 27 € (31,5 kg), gratis fra 300 € (deres leveringsside 18.12.2026); fragt til alle EU-lande efter deres zonetabel. |
 | [Roast Rebels](https://roastrebels.com/en/green-coffee/) | Sender fra Tyskland, priser inkl. moms. Fragt til DK: 19,90 € (under 5 kg), 24,90 € (under 15 kg), 34,90 € (under 25 kg), 39,90 € derover; gratis over 150 €. |
 | [Café du Jour](https://cafedujour.nl/koffie/ongebrande-koffiebonen) | Kun 1 kg-poser. Fragt lagt ind for 24 lande efter deres oversigt (gratis over 75 € i NL/BE). Billigste fragt til DK: 7,35 € (1 kg), 13,13 € (10 kg), 16,17 € (20 kg), 32,34 € (40 kg); priserne mellem trinnene er rundet op til næste trin. |
@@ -34,7 +37,7 @@ Koffeinfri kaffe udelades overalt, så den ikke vælges som billigste bønne fra
 |---|---|
 | Nørre Snede Kafferisteri | Eget system (Shoporama). Oversigten viser kun fra-priser; hver posestørrelse skal hentes fra produktsiden. |
 | Risteriet.dk | Eget system (SmartWeb), produktlisten indlæses med JavaScript; kræver egen henter. |
-| Kaffeagenterne | Siden har robot-kontrol, som afviser automatiske besøg. |
+| Kaffeagenterne | Siden har robot-kontrol (Anubis), som afviser automatiske besøg – også 19.12.2026. Kan kun komme med, hvis butikken åbner for det eller har et produkt-feed. |
 | Good Karma Coffee, Chania Coffee (DE) | Butikkerne indlæser varer og priser med JavaScript; ingen priser i selve siden. |
 | Hoofdkwartier Koffiebranderij (NL) | Oplyser kun priser pr. mail. |
 | Shokunin Coffee Collective (NL) | Sælger ristet kaffe; kun ét generisk "Green coffee"-produkt. |
